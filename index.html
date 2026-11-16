@@ -110,20 +110,23 @@ mark{color:inherit;background-color:transparent;background-image:linear-gradient
 @media (max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.hero-grid{grid-template-columns:1fr}.portrait{order:-1;width:132px}}
 
-/* Selected results */
+/* Selected results: five figures of merit, each with how it was obtained (simulated, measured, ...) */
 .band{background:var(--surface);border-block:1px solid var(--rule)}
-.highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:24px}
-.hl{display:block;padding:4px 20px;border-left:1px solid var(--rule);text-decoration:none;color:inherit;min-width:0}
-.hl:first-child{border-left:0;padding-left:0}
-.hl .v{font-family:var(--f-mono);font-size:1.5rem;font-weight:500;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
-.hl .u{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);white-space:nowrap}
-.hl .l{display:block;font-size:.875rem;line-height:1.45;color:var(--text);margin-top:6px}
+.highlights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding-block:24px 26px}
+.hl{display:flex;flex-direction:column;min-width:0;padding-top:12px;border-top:2px solid var(--ink);text-decoration:none;color:inherit;transition:border-color .15s}
+.hl .top{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px}
+.hl .v{font-family:var(--f-mono);font-size:1.45rem;font-weight:500;line-height:1.25;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.hl .u{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.hl .l{display:block;font-size:.86rem;line-height:1.45;color:var(--text);margin-top:6px}
+.hl .b{margin-top:auto;padding-top:8px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.hl:hover{border-top-color:var(--accent);text-decoration:none}
 .hl:hover .v{color:var(--accent)}
-@media (max-width:900px){.highlights{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.hl:nth-child(3){border-left:0;padding-left:0}}
-@media (max-width:460px){.highlights{grid-template-columns:1fr}.hl{border-left:0;padding-left:0}}
+@media (max-width:1060px){.highlights{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
+@media (max-width:700px){.highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.hl:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:400px){.highlights{grid-template-columns:1fr;gap:16px}}
 
 /* Sections */
-.section{padding-block:clamp(52px,7vw,88px);scroll-margin-top:56px}
+.section{padding-block:clamp(48px,6.5vw,84px);scroll-margin-top:56px}
 .section + .section{border-top:1px solid var(--rule-strong)}
 /* Every other section sits on a tinted band so section boundaries read at a glance.
    Cards that normally use the tint switch to the page color inside a band. */
@@ -157,7 +160,9 @@ mark{color:inherit;background-color:transparent;background-image:linear-gradient
 .stats-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
 .stats-row .stat:last-child:nth-child(odd){grid-column:1/-1}
 .stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:14px 16px}
-.stat .num{font-family:var(--f-mono);font-size:1.6rem;font-weight:500;line-height:1.2;color:var(--signal);white-space:nowrap}
+.stat .num{font-family:var(--f-mono);font-size:1.45rem;font-weight:500;line-height:1.2;color:var(--signal);white-space:nowrap}
+.stat.own{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.stat.own .num{color:var(--accent)}
 .stat p{font-size:.9rem;line-height:1.45}
 .stat .ev-n{width:19px;height:19px;font-size:.66rem;margin-right:3px;vertical-align:1px}
 .source{font-size:.78rem;color:var(--muted);line-height:1.45;margin-top:6px}
@@ -197,8 +202,10 @@ mark{color:inherit;background-color:transparent;background-image:linear-gradient
 .project h4{font:600 1.15rem/1.35 var(--f-body);color:var(--ink);margin:0}
 .tag{display:inline-block;font-family:var(--f-mono);font-size:.68rem;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 .proj-dates{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-top:4px}
-.bullets{margin:14px 0 0;padding-left:1.15em;display:grid;gap:9px}
+.lede{margin-top:12px;font-family:var(--f-display);font-size:1.08rem;line-height:1.5;color:var(--ink);max-width:62ch}
+.bullets{margin:14px 0 0;padding-left:1.15em;display:grid;gap:10px}
 .bullets li::marker{color:var(--rule-strong)}
+.bullets strong{color:var(--ink);font-weight:600}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .tools span{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:3px 8px}
 .side{display:grid;gap:18px;min-width:0}
@@ -326,6 +333,9 @@ figure{margin:0}
 .dg text.badge-t{fill:var(--paper);font-size:10.5px;font-weight:500}
 .dg .trend{stroke:var(--accent);stroke-width:1.6;fill:none}
 .dg .ring{fill:none;stroke:var(--signal);stroke-width:1.6}
+.dg .range{opacity:.42}
+.dg .dash{stroke-dasharray:4 3}
+.dg .lbl.em{fill:var(--ink);font-weight:600}
 
 /* Publications and news */
 .pub-news{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px}
@@ -336,7 +346,10 @@ figure{margin:0}
 .pub .title{color:var(--ink);font-weight:500;line-height:1.45}
 .pub .authors,.pub .venue{font-size:.92rem;margin-top:2px}
 .pub .venue{color:var(--muted)}
-.status-tag{display:inline-block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.status-tag{display:inline-block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border:1px solid transparent;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.status-tag.ok{color:var(--accent);background:transparent;border-color:var(--accent)}
+.pub-group{font-family:var(--f-mono);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:28px 0 12px}
+.pub-group:first-of-type{margin-top:0}
 .news{list-style:none;margin:0;padding:0}
 .news li{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--rule);font-size:.93rem;line-height:1.5}
 .news li:last-child{border-bottom:1px solid var(--rule)}
@@ -412,8 +425,8 @@ body.cv-open{overflow:hidden}
 <main>
   <section id="hero" class="hero"></section>
   <section id="highlights" class="band" aria-label="Selected results"></section>
-  <section id="vision" class="section"></section>
   <section id="thread" class="section"></section>
+  <section id="vision" class="section"></section>
   <section id="research" class="section"></section>
   <section id="projects" class="section"></section>
   <section id="publications" class="section"></section>
@@ -482,7 +495,7 @@ const SITE = {
     status: "Applying to EE PhD programs for Fall 2027",
     affiliation: "Electrical Engineering, KAIST · B.S. expected Feb. 2027",
     tagline: "I design circuits and systems that connect ==real-world signals to useful on-chip intelligence==.",
-    summary: "I am an electrical engineering senior at KAIST, graduating early in February 2027. I have built a quad-channel capacitance-to-digital converter for my B.S. thesis, a readout for flexible ion-gel sensor arrays, a 360° µOCT probe for deep brain stimulation at Massachusetts General Hospital, and FPGA prototypes of an AI SoC. In a PhD, I want to put readout, data conversion, and inference on one chip, so that only decisions leave the sensor.",
+    summary: "I am an electrical engineering senior at KAIST, graduating early in February 2027. My work sits at the interfaces where a physical signal becomes a decision: a quad-channel capacitance-to-digital converter (my B.S. thesis), a flexible sensor-array readout, a 360° µOCT probe at Massachusetts General Hospital, and FPGA SoCs for AI and in-storage event detection. In a PhD, I want to build adaptive mixed-signal sensor interfaces that sense, convert and store only what each decision needs.",
     photo: "images/headshot.jpg",
     photoAlt: "Portrait of David Jeehwan Lee",
     email: "davidjlee@kaist.ac.kr",
@@ -492,10 +505,10 @@ const SITE = {
       // { label: "GitHub", url: "https://github.com/..." },
     ],
     facts: [
-      ["Research area", "Circuits for edge intelligence"],
+      ["Research area", "Adaptive mixed-signal sensor interfaces"],
+      ["First-author work", "2 journal submissions, 1 conference paper, 1 poster"],
       ["GPA", "3.82 / 4.30, Cum Laude"],
       ["Citizenship", "U.S. and Republic of Korea"],
-      ["Languages", "English and Korean, both native"],
     ],
   },
 
@@ -508,11 +521,13 @@ const SITE = {
     externalUrl: "",
   },
 
+  // basis: how the number was obtained (simulated, measured, estimated...). It is shown under each result.
   highlights: [
-    { value: "0.102 fF", unit: "in 5.9 µs", label: "Resolution of my quad-channel CDC at 110 µW in 0.18-µm CMOS (simulated)", href: "#cdc" },
-    { value: "6–8 µm", unit: "focal spot", label: "Held over a ~200 µm depth of field by a 360° µOCT probe for DBS guidance", href: "#uoct" },
-    { value: "7.7", unit: "frames/s", label: "Live capacitance map from a flexible ion-gel pressure-sensor array", href: "#iongel" },
-    { value: "87%", unit: "vs. 78%", label: "Walk-by breaths caught by my LSTM vs. the best rule-based detector", href: "#co2" },
+    { value: "0.102 fF", unit: "in 5.95 µs", label: "Resolution of my quad-channel CDC at 110 µW in 0.18-µm CMOS", basis: "Simulated", href: "#cdc" },
+    { value: "0.2–1.3%", unit: "of raw data", label: "Data my in-storage detection SoC sends, as a share of the raw log, within 0.10 F1 of a ground-truth bound", basis: "Reference model, bit-exact on FPGA", href: "#pact" },
+    { value: "6–8 µm", unit: "focal spot", label: "Held over a ~200 µm depth of field by a 360° µOCT probe for DBS guidance", basis: "Measured", href: "#uoct" },
+    { value: "7.7", unit: "frames/s", label: "Live capacitance map from the connected pixels of a 10×10 flexible ion-gel array", basis: "Measured on the bench", href: "#iongel" },
+    { value: "92%", unit: "vs. 68%", label: "Weak breaths caught by my LSTM vs. the best rule-based detector, with 0.8 vs. 2.2 false alarms/h overall", basis: "Held-out data, simulated node", href: "#co2" },
   ],
 
   vision: {
@@ -520,9 +535,9 @@ const SITE = {
     title: "Adaptive mixed-signal\nsensor interfaces for edge intelligence",
     lead: "Circuits and systems that adapt sensing effort to the information each decision requires.",
     pillars: [
-      { title: "Problem", sub: "why it matters", text: "Conventional sensor chains treat every sample alike: the front end, converter and buffer run at the precision the hardest case needs, and each block is optimized on its own. In sensing-heavy nodes, inference is often the cheap part. Some sensors draw more energy than the radio ([Alippi et al., 2009](https://alippi.faculty.polimi.it/paper/Energy%20management%20in%20wireless%20sensor%20networks%20with%20energy-hungry%20sensors.pdf)), and in my CO₂ breath-detection study inference would need only 0.2–0.5% of the node's awake power, so a better model alone could not make the system efficient." },
-      { title: "Approach", sub: "what I will do", text: "Co-design sensing, conversion, memory and inference around the information a task needs. Power-proportional sensing showed that a front end adapting to context pays off ([Badami et al., 2016](https://doi.org/10.1109/JSSC.2015.2487276)). I want to take it further: the model's confidence sets conversion resolution, active channels and data retention, in mixed-signal ICs built from the sensor interface up." },
-      { title: "Application", sub: "where it is tested", text: "Physical AI (E-skin, always-on monitoring)\nMedical devices (Implantable biosensors)\nBioinformatics (Microfluidic sensing)" },
+      { title: "Problem", sub: "why it matters", text: "In my CO₂ sensor-node study, sensing and the radio used most of the energy, while running the LSTM on the node would take only 0.2–0.5% of its awake power. A better model cannot fix that. The sensor interface itself has to acquire and convert only what the task needs." },
+      { title: "Approach", sub: "what I will do", text: "Co-design sensing, data conversion, local storage and inference so that the hardware acquires and processes only the information a decision needs. The model's confidence sets resolution, active channels and data retention, in mixed-signal ICs built up from the sensor interface." },
+      { title: "Application", sub: "where it is tested", text: "**Physical AI**: electronic skin, always-on monitoring\n**Medical devices**: implantable biosensors\n**Lab-on-chip**: microfluidic droplet sensing" },
     ],
     // The proposed solution. It is drawn in code (DIAGRAMS.loop further down), so it follows the page colors and dark mode.
     diagram: {
@@ -534,7 +549,7 @@ const SITE = {
     evidence: {
       eyebrow: "Evidence",
       title: "Why fixed effort wastes energy",
-      intro: "In my own projects and in published designs, the energy goes to sensing, conversion and storage, and each stage has an effort setting that could follow the task. Where effort already adapts, the savings are large.",
+      intro: "In my projects and in published designs, energy goes to sensing, conversion, storage and the radio, and each stage has an effort setting that could follow the task.",
       charts: [
         {
           n: 1, kind: "waffle", title: "Inference is the cheap part",
@@ -558,10 +573,12 @@ const SITE = {
           caption: "One channel of my quad-channel CDC in schematic-level transient-noise simulation. Each oscillator period counted (N) costs about 10 pJ, before start-up overhead; lower values are finer ([project](#cdc)).",
         },
       ],
+      // own: true marks a result from my own work.
       stats: [
-        { n: 3, value: "50–75%", text: "of overall energy goes to the analog readout in recent image-sensor designs, before any computation.", source: "R. LiKamWa et al., “RedEye: Analog ConvNet image sensor architecture for continuous mobile vision,” *ISCA*, 2016.", url: "https://meteor.ame.asu.edu/papers/likamwa2016redeye-isca.pdf" },
-        { n: 4, value: "79%", text: "of systolic-array scratchpad accesses touch data that lives under a microsecond. Memories matched to those lifetimes cut active energy by up to 3× and area by up to 4× versus SRAM.", source: "P. Li et al., “GainSight: A unified framework for data lifetime profiling and heterogeneous memory composition,” arXiv:2504.14866, 2025.", url: "https://arxiv.org/abs/2504.14866" },
-        { value: "10×", text: "lower power than state-of-the-art voice-activity detectors, at an 89% average hit rate, because the analog front end switches features on and off with the noise context. My goal extends this from which features run to how finely each sample is converted and how long it is kept.", source: "K. Badami, S. Lauwereins, W. Meert, M. Verhelst, “A 90 nm CMOS, 6 µW power-proportional acoustic sensing frontend for voice activity detection,” *IEEE JSSC*, 2016.", url: "https://doi.org/10.1109/JSSC.2015.2487276" },
+        { own: true, value: "0.2–1.3%", text: "of the raw log's volume is all my in-storage detection SoC sends over the radio when one knob sets both accuracy and data volume.", source: "My work: [PACT](#pact); reference model, bit-exact with the FPGA prototype." },
+        { n: 3, value: "50–75%", text: "of energy goes to the analog readout in recent image-sensor designs, before any computation.", source: "R. LiKamWa et al., “RedEye,” *ISCA* 2016.", url: "https://meteor.ame.asu.edu/papers/likamwa2016redeye-isca.pdf" },
+        { n: 4, value: "79%", text: "of systolic-array scratchpad accesses touch data that lives under a microsecond; memories matched to those lifetimes cut active energy by up to 3× versus SRAM.", source: "P. Li et al., “GainSight,” arXiv:2504.14866, 2025.", url: "https://arxiv.org/abs/2504.14866" },
+        { value: "10×", text: "lower power than state-of-the-art voice-activity detectors, from an analog front end that switches features with the noise context. I want to extend this to how finely each sample is converted and how long it is kept.", source: "K. Badami et al., “A 90 nm CMOS, 6 µW power-proportional acoustic sensing frontend,” *IEEE JSSC* 2016.", url: "https://doi.org/10.1109/JSSC.2015.2487276" },
       ],
     },
   },
@@ -569,24 +586,26 @@ const SITE = {
   thread: {
     eyebrow: "One thread",
     title: "Every project hit the\nsensor-to-compute boundary",
-    intro: "My projects follow the path a signal takes from the physical world to a decision, and each one taught me where that path loses energy or accuracy. Select a card to see the project.",
+    intro: "My projects follow the path a signal takes from the physical world to a decision. Each one showed me where that path loses energy or accuracy. Select a card to open the project.",
     stages: [
       { name: "Sense", cards: [
         { project: "µOCT probe · MGH", lesson: "Fix distortion at its source, not after the fact.", evidence: "Kept the fiber still and spun only the mirror: no rotational distortion or rotary-joint loss, with a 6–8 µm spot.", href: "#uoct" },
-        { project: "Ion-gel sensor readout · IOEL", lesson: "Know the sensor's physics before readout.", evidence: "MΩ series resistance limits the sensor's response to low frequencies, so a µs-scale readout missed it. A slower discharge and calibration restored a real-time array readout.", href: "#iongel" },
+        { project: "Ion-gel sensor readout · IOEL", lesson: "Know the sensor's physics before readout.", evidence: "MΩ series resistance limits the response to low frequencies (100 Hz–1 kHz), so a µs-scale readout underestimated it; a slower discharge and calibration gave a real-time array readout.", href: "#iongel" },
       ]},
       { name: "Read out & convert", cards: [
-        { project: "Phase noise → CDC · IMPACT", lesson: "Find the noise source, then design around it.", evidence: "ISF analysis showed that asymmetric edges upconvert flicker noise, so I chose a relaxation oscillator. One shared QSB oscillator then reads four sensors at once: 0.102 fF in 5.9 µs at 110 µW.", href: "#cdc" },
+        { project: "Phase noise → CDC · IMPACT", lesson: "Find the noise source, then design around it.", evidence: "ISF analysis showed that asymmetric edges upconvert flicker noise into jitter, which led to a relaxation oscillator and flicker-aware GRO TDCs.", href: "#cdc" },
+        { project: "Quad-channel CDC · IMPACT", evidence: "A sensor in each cell of one quadrature RC oscillator, so all four convert every period. Simulated 0.102 fF in 5.95 µs at 110 µW; droplet velocity error 0.22% vs. up to 10.6% multiplexed.", href: "#cdc" },
       ]},
       { name: "Move & store", cards: [
         { project: "AI SoC on FPGA · AI-PIM", lesson: "Data movement, not compute, sets system performance.", evidence: "Memory bandwidth and clock-domain crossings were the real limits.", href: "#soc" },
+        { project: "In-storage detection SoC · PACT", lesson: "Send decisions, not raw data.", evidence: "Each flash page sets its own threshold when it is read, so only events are sent: 78–475× fewer bytes and, by estimate, ≥26× less energy.", href: "#pact" },
       ]},
       { name: "Infer", cards: [
-        { project: "CO₂ breath LSTM", lesson: "ML pays off where deterministic models have weaknesses.", evidence: "Caught 92% of weak breaths vs. 68% for the best rule-based detector, and running it on the node would cost only 0.2–0.5% of its awake power.", href: "#co2" },
+        { project: "CO₂ breath LSTM", lesson: "ML pays off where deterministic models have weaknesses.", evidence: "Caught 92% of weak breaths vs. 68%, with about a third of the false alarms overall; running it on the node would take only 0.2–0.5% of its awake power.", href: "#co2" },
         { project: "TinyML wake word", lesson: "Software alone hits a wall; hardware must match.", evidence: "INT8 cut the model size by ~40%, but CPU unpacking stalled the speedup.", href: "#tinyml" },
       ]},
     ],
-    goal: "**PhD goal:** collapse this chain. Compute where the signal is born, so only decisions cross the boundary.",
+    goal: "**PhD goal:** collapse this chain. Compute where the signal is born, so only decisions cross the boundary. [See the research vision](#vision)",
   },
 
   research: [
@@ -601,10 +620,13 @@ const SITE = {
           id: "cdc",
           title: "Quad-channel time-domain capacitance-to-digital converter",
           tag: "B.S. thesis",
+          // lede: the problem in one or two sentences, shown above the bullets.
+          lede: "Measuring droplet speed in a microfluidic channel needs several electrodes sampled at the same instant. Multiplexing one converter blurs that timing, and separate converters multiply area and power.",
           bullets: [
-            "Showed with ISF-based time-variant simulations that asymmetric rise and fall times upconvert flicker noise and raise the 1/f³ corner, and that waveform symmetry suppresses it; moved to a relaxation oscillator for low jitter.",
-            "Designed a quad-channel CDC for in-line microfluidic droplet sensing that places one sensor in each cell of a quadrature-phase swing-boosted RC oscillator, converting all four channels every period without multiplexing.",
-            "Added flicker-aware gated-ring-oscillator TDCs with differenced dithering; in 0.18-µm, 0.9-V CMOS, simulations show 0.102 fF resolution in 5.9 µs at 110 µW and 0.040 fF calibrated four-channel error.",
+            "**One oscillator reads four sensors.** I proposed placing a sensor in each cell of the lab's quadrature-phase swing-boosted (QSB) RC oscillator, so all four channels convert in every period without multiplexing.",
+            "**Found the noise source, then designed around it.** ISF-based time-variant simulations showed that asymmetric rise and fall times upconvert flicker noise into jitter. That led to a relaxation oscillator and flicker-aware gated-ring-oscillator (GRO) TDCs; resizing the ring lowered its 1/f³ corner from 3.6 MHz to 147 kHz.",
+            "**Broke the locking and calibrated out crosstalk.** The ring locked to the sensing oscillator and left a ~1 fF dead zone; random dither broke the locking but added noise, so I designed a differenced dither whose timing perturbations cancel within each conversion. A calibration built on a weak-circulant-feedback model of the coupling cut simulated crosstalk error from 2.71 to 0.040 fF rms.",
+            "**Result.** In 0.18-µm, 0.9-V CMOS simulation: 0.102 fF rms in 5.95 µs at 110 µW for four channels. Tracking two droplets, it recovers their speeds within 0.22%, versus errors up to 10.6% for an emulated 4:1 multiplexed readout.",
           ],
           tools: ["Cadence Virtuoso", "Spectre PSS / pnoise", "Transient noise", "Verilog-A", "OCEAN"],
           // wide: true puts the figures under the text at full width. figures: one tab per image.
@@ -618,21 +640,23 @@ const SITE = {
             ["Process, supply", "0.18-µm CMOS, 0.9 V"],
             ["Channels", "4, simultaneous, one oscillator"],
             ["Resolution", "0.102 fF rms (N = 16)"],
-            ["Conversion time", "5.9 µs (N = 16)"],
+            ["Conversion time", "5.95 µs (N = 16)"],
             ["Power", "110 µW (oscillator + 4 channels)"],
             ["Calibrated error", "0.040 fF rms"],
             ["Crosstalk", "−25.4 dB"],
+            ["Droplet velocity error", "0.22% (4:1 MUX: up to 10.6%)"],
           ],
-          specNote: "Schematic-level simulation, TT, 27 °C. N is the number of periods averaged per conversion. Paper accepted by the IEIE Fall Conference 2026.",
+          specNote: "Schematic-level simulation, TT, 27 °C; resolution from transient-noise runs, droplet tracking from a noise-free transistor-level run. N is the number of periods averaged per conversion. Conference paper accepted (IEIE 2026); journal version under review (JSTS).",
         },
         {
           id: "iongel",
           title: "Flexible ion-gel pressure-sensor array readout",
           tag: "Collaboration with IOEL",
+          lede: "A 10×10 flexible ion-gel pressure-sensor array from KAIST's IOEL was measured pixel by pixel with an LCR meter. I built the readout that scans it automatically, and found why its first readings were too small.",
           bullets: [
-            "Built a multiplexed readout for a 10×10 ion-gel capacitive sensor array: two 16:1 analog MUXes route each row–column crossing to a PCap04 capacitance-to-digital converter, controlled by an Arduino over I²C, with a Python host for calibration, logging, and live display.",
-            "Traced low readings to the sensor's frequency dependence: LCR sweeps showed MΩ-level series resistance and a pressure response at 100 Hz–1 kHz that vanishes by 1 MHz, while the PCap04 times a µs-scale discharge. Slowing the discharge (10 kΩ → 180 kΩ) raised the pressure response from ~5 pF to ~11 pF.",
-            "Calibrated out MUX and wiring parasitics (~8 pF per row line), fit the gain against 56 pF reference capacitors, and displayed a real-time ΔC map at 7.7 frames/s by scanning only the connected pixels.",
+            "**Automated array readout.** Two 16:1 analog MUXes route each row–column crossing to a PCap04 capacitance-to-digital converter, controlled by an Arduino over I²C, with a Python host for calibration, logging and live display.",
+            "**Traced the missing signal to the sensor's physics.** LCR sweeps showed MΩ-level series resistance: the pressure response appears at 100 Hz–1 kHz and vanishes by 1 MHz, while the PCap04 times a µs-scale discharge. Slowing the discharge (10 kΩ → 180 kΩ) raised the pressure response from ~5 pF to ~11 pF.",
+            "**Live pressure map.** Calibrated out MUX and wiring parasitics (~8 pF per row line), fit the gain against 56 pF reference capacitors, and displayed a real-time ΔC map at 7.7 frames/s by scanning only the connected pixels.",
           ],
           tools: ["PCap04", "Arduino", "I²C", "LCR meter", "Python"],
           figure: { diagram: "iongel", caption: "Readout chain, the fix that doubled the pressure response, and one live frame from the connected 3×3 pixels (ΔC in pF)." },
@@ -671,10 +695,11 @@ const SITE = {
           id: "uoct",
           title: "Circumferential-scanning µOCT probe for deep brain stimulation guidance",
           tag: "Poster, 2026",
+          lede: "Where a deep brain stimulation (DBS) electrode sits decides both efficacy and safety. A side-viewing µOCT probe can image the tissue around the lead, but spinning the optical fiber distorts the image and loses light at the rotary joint.",
           bullets: [
-            "Developed a 360° scanning µOCT probe for real-time deep brain stimulation (DBS) guidance that eliminates rotational distortion and fiber-optic rotary-joint loss by pairing a stationary extended-depth-of-field (EDOF) optical core with a rotating elliptical micro-mirror.",
-            "Designed the optics in Zemax OpticStudio, fabricated the fiber core (cleaving, splicing, and tapering single- and multi-mode fiber), and integrated a Nanoscribe 3D-printed mirror into a handheld motorized prototype.",
-            "Validated a 6–8 µm focal spot over a ~200 µm depth of field with twist-free light delivery during rotation, and presented the work as a poster at the HST-Wellman Summer Institute.",
+            "**Kept the optics still and spun only the mirror.** I developed a 360° scanning probe whose extended-depth-of-field (EDOF) fiber core stays stationary while a 3D-printed elliptical micro-mirror rotates, removing rotational distortion and rotary-joint loss.",
+            "**Built it end to end.** Designed the optics in Zemax OpticStudio, fabricated the fiber core (cleaving, splicing and tapering single- and multi-mode fiber), and integrated a Nanoscribe 3D-printed mirror into a handheld motorized prototype.",
+            "**Measured.** Beam profiling shows a 6–8 µm focal spot held over a ~200 µm depth of field, with twist-free light delivery during rotation. I presented the work as a first-author poster at the HST-Wellman Summer Institute.",
           ],
           tools: ["Zemax OpticStudio", "Fiber cleaving, splicing, tapering", "Nanoscribe 3D printing", "Stepper-motor assembly"],
           figure: { diagram: "probe", caption: "Probe overview. The single-mode to multi-mode fiber core (1st layer) stays still while the 2nd layer spins the elliptical mirror inside a clear outer sheath, so light reaches tissue all around the DBS electrode without a rotary joint." },
@@ -712,9 +737,10 @@ const SITE = {
         {
           id: "soc",
           title: "FPGA prototyping and peripheral verification for an AI SoC",
+          lede: "A RISC-V AI SoC prototype was held back by memory bandwidth. I brought its ASIC memory controller and peripherals up on an FPGA and verified them on hardware.",
           bullets: [
-            "Ported an ASIC-targeted HyperRAM controller IP to an Artix-7 FPGA (Synplify, Vivado) to relieve the memory-bandwidth bottleneck of an AI SoC, resolving AXI4-to-HyperBus clock-domain crossings and tri-state I/O constraints; validated transactions on hardware with ILA.",
-            "Integrated peripheral subsystems into a RISC-V AI SoC (clock/reset manager, AXI-to-APB bridges) and verified SPI microSD bring-up, DMA memory transfers, and PLIC/CLINT interrupt routing with bare-metal C tests.",
+            "**Ported a HyperRAM controller from ASIC to FPGA.** Moved an ASIC-targeted HyperRAM controller IP to an Artix-7 FPGA (Synplify, Vivado), resolving AXI4-to-HyperBus clock-domain crossings and tri-state I/O constraints; validated transactions on hardware with ILA.",
+            "**Integrated and verified the peripherals.** Integrated peripheral subsystems (clock/reset manager, AXI-to-APB bridges) into the SoC and verified SPI microSD bring-up, DMA memory transfers and PLIC/CLINT interrupt routing with bare-metal C tests.",
           ],
           tools: ["Verilog", "Vivado + ILA", "Synplify", "RISC-V", "Bare-metal C"],
           figure: { diagram: "soc", caption: "Blocks outlined in color are the ones I ported, integrated, or verified." },
@@ -742,14 +768,79 @@ const SITE = {
 
   projects: [
     {
+      id: "pact",
+      title: "PACT: in-storage event detection SoC for low-power sensor nodes",
+      tag: "Paper submitted",
+      dates: "Fall 2026",
+      lede: "Low-power sensor nodes log raw samples to flash and upload them over slow radios, so the radio limits what a node can deliver. PACT detects events when the log is read, not when it is written, so only events cross the radio.",
+      bullets: [
+        "**Built a sensor-node SoC on an Artix-7 FPGA:** a lab-provided RISC-V core with an AHB-Lite bus, DMA, an emulated NAND flash log and a detection accelerator. In a team of two, I led SoC integration, firmware and all board experiments.",
+        "**Each page calibrates itself:** a flash page is opened once and read three times from its page register, so the accelerator measures that page's own baseline and noise. A query needs no history, and a one-page query matches a whole-log query on 98.6% of pages.",
+        "**One knob k sets accuracy and radio data:** on 10 real recordings (ECG, EEG, seismic, gravitational-wave and others; 4 with annotated events, 6 with injected pulses in real noise; 259 trials), one k sent 0.2–1.3% of the raw data volume and stayed within 0.10 F1 of a threshold tuned with the ground truth, with no lag when the noise changes.",
+        "**Bit-exact on the board in 600+ runs:** the 2,432-LUT accelerator ran 42× faster than firmware, and by datasheet estimates a query needs at least 26× less energy than uploading the raw log.",
+      ],
+      tools: ["Verilog", "Vivado", "Arty A7-100T", "RISC-V firmware", "AHB-Lite", "DMA"],
+      figures: [
+        { label: "Architecture", diagram: "pact", caption: "The sensor-node SoC on the FPGA. The host sends a page range and the knob k; the accelerator scans each page on the flash read path, and only events (8 bytes each) leave the node. Boxes inside the frame are prototyped; the sensor and ADC are not, and a UART stands in for the radio." },
+        {
+          label: "Query cost",
+          chart: {
+            type: "cost",
+            ariaLabel: "Cost of one 64-page, 256-KB query. Bytes on the link: 262,680 to send the raw log, 550 to 3,350 for detection in firmware or in the storage path. Energy, datasheet estimate: at least 30.7 mJ to send raw, 4.4 to 4.7 mJ in firmware, 0.86 to 1.18 mJ in the storage path.",
+            rows: [
+              { label: "Send raw log", tone: "bar2" },
+              { label: "Detect in firmware", tone: "bar2" },
+              { label: "Detect in storage path", tone: "accent", strong: true },
+            ],
+            panels: [
+              { title: "Bytes on the link", min: 100, max: 1e6, ticks: [[100, "100"], [1e3, "1k"], [1e4, "10k"], [1e5, "100k"], [1e6, "1M"]],
+                values: [[262680, 262680, "262,680 B"], [550, 3350, "550–3,350 B"], [550, 3350, "550–3,350 B"]] },
+              { title: "Energy per query, datasheet estimate", min: 0.1, max: 100, ticks: [[0.1, "0.1"], [1, "1"], [10, "10"], [100, "100 mJ"]],
+                values: [[30.7, 30.7, "≥30.7 mJ"], [4.4, 4.7, "4.4–4.7 mJ"], [0.86, 1.18, "0.86–1.18 mJ"]] },
+            ],
+          },
+          caption: "One 64-page (256-KB) query at k = 3.5 across the ten recordings (Table I of the paper). Bytes come from the integer reference model, which matched every board run; energy is a datasheet estimate (BLE radio, NAND flash, microcontroller). The light end of a bar spans the range.",
+        },
+        {
+          label: "Accuracy",
+          chart: {
+            type: "f1",
+            ariaLabel: "Mean F1 over ten recordings with one k for each threshold rule, and false events in the page after the noise doubles in 100 synthetic logs. Oracle fixed threshold chosen with the ground truth: 0.71, a bound. Fixed, calibrated: 0.45 and 13.1. Per page with zero baseline: 0.47 and 0.09. Running statistics 128 / 2,048: 0.66 and 3.9. Running statistics 32 / 512: 0.71 and 1.3. PACT: 0.66 and 0.10.",
+            rows: [
+              { label: "Oracle fixed (bound)", f1: 0.71, step: "–", tone: "bar3" },
+              { label: "Fixed, calibrated", f1: 0.45, step: "13.1", tone: "bar2" },
+              { label: "Per page, zero baseline", f1: 0.47, step: "0.09", tone: "bar2" },
+              { label: "Running stats, 128 / 2,048", f1: 0.66, step: "3.9", tone: "bar2" },
+              { label: "Running stats, 32 / 512", f1: 0.71, step: "1.3", tone: "bar2" },
+              { label: "PACT (no state)", f1: 0.66, step: "0.10", tone: "accent", strong: true },
+            ],
+          },
+          caption: "Mean F1 with one k for all ten recordings, and false events in the page after the noise doubles, averaged over 100 synthetic logs (Table II of the paper). The ground-truth threshold is a bound that cannot be used in practice; running statistics need state and a time constant, and lag when the noise changes.",
+        },
+      ],
+      specs: [
+        ["Platform", "Arty A7-100T (XC7A100T), 50 MHz"],
+        ["SoC", "RISC-V, AHB-Lite, DMA, emulated NAND"],
+        ["Flash log", "64 pages × 4 KB, tR = 50 µs"],
+        ["Accelerator", "2,432 LUTs, 36 DSPs, no block RAM"],
+        ["Speed", "42× faster than firmware"],
+        ["Radio data (k = 3.5)", "0.21–1.28% of raw (78–475× less)"],
+        ["Accuracy", "F1 0.66 vs. 0.71 bound; within 0.10 on each recording"],
+        ["Verification", "Bit-exact in 600+ board runs"],
+        ["Energy per query", "≥26× less than raw upload (estimate)"],
+      ],
+      specNote: "Flash emulated in block RAM and a UART as the radio. Accuracy and bytes come from the integer reference model, which matched every board run; energy is a datasheet estimate. Manuscript submitted to *IEEE Embedded Systems Letters*.",
+    },
+    {
       id: "co2",
       title: "LSTM breath detection for a self-powered CO₂ sensor node",
       tag: "Deep learning",
-      dates: "2025 – 2026",
+      dates: "Summer 2025",
+      lede: "Can a small model detect breaths on a self-powered CO₂ sensor node, and is it worth running there? This project gave me the observation behind my research vision: inference was the cheap part.",
       bullets: [
-        "Ported a lab NDIR capnography chain (lock-in, temperature-compensated Beer–Lambert, end-tidal detection) from MATLAB to Python and built a simulator that turns 279 recorded exhalations into the node's 2 Hz CO₂ stream.",
-        "Trained a 5,025-parameter LSTM that detected 87% of held-out walk-by exhales at 0.8 false alarms/h vs. 78% at 2.2/h for the best rule-based detector, with the gain on weak 120–250 ppm breaths (92% vs. 68%).",
-        "Showed the model held F1 at 0.87 in an unseen 2,000 ppm room and would cost only 0.2–0.5% of the node's awake power, so inference can run on the sensor instead of a host.",
+        "**Built the data pipeline.** Ported a lab NDIR capnography chain (lock-in, temperature-compensated Beer–Lambert, end-tidal detection) from MATLAB to Python and built a simulator that turns 279 recorded exhalations into the node's 2 Hz CO₂ stream.",
+        "**Beat rule-based detectors where it matters.** A 5,025-parameter LSTM detected 87% of held-out walk-by exhales at 0.8 false alarms/h, versus 78% at 2.2/h for the best rule-based detector; the gain is on weak 120–250 ppm breaths (92% vs. 68%).",
+        "**Inference is the cheap part.** The model held F1 at 0.87 in an unseen 2,000 ppm room, and running it on the node would cost only 0.2–0.5% of the node's awake power, so inference can run on the sensor instead of a host.",
       ],
       tools: ["Python", "Keras", "NumPy", "MATLAB"],
       figure: {
@@ -786,16 +877,17 @@ const SITE = {
         ["Unseen 2,000 ppm room", "F1 0.87"],
         ["On-node cost", "0.2–0.5% of awake power"],
       ],
-      specNote: "Node streams simulated from 279 recorded exhalations.",
+      specNote: "Node streams simulated from 279 recorded exhalations; the on-node cost is an estimate.",
     },
     {
       id: "tinyml",
       title: "TinyML wake-word detection on a Raspberry Pi",
       tag: "On-device AI",
-      dates: "Sep. – Dec. 2025",
+      dates: "Fall 2025",
+      lede: "A wake-word detector lets a device listen cheaply and wake a large model only when needed. I built one on a Raspberry Pi and tested how far software compression goes.",
       bullets: [
-        "Built an end-to-end wake-word pipeline (voice activity detection, MFCC, CNN) at 92.7% validation accuracy and tuned real-time streaming detection to a 90% hit rate with few false triggers.",
-        "Found that INT8 quantization cut the model size by ~40% but stalled the speedup on the CPU (unpacking overhead), showing that software compression alone hits a wall without matching hardware.",
+        "**End-to-end pipeline.** Voice activity detection, MFCC features and a CNN at 92.7% validation accuracy; real-time streaming detection tuned to a 90% hit rate with few false triggers.",
+        "**Software compression hit a wall.** INT8 quantization cut the model size by ~40% but stalled the speedup on the CPU because of unpacking overhead, so compression alone needs matching hardware.",
       ],
       tools: ["TensorFlow Lite", "Raspberry Pi", "Python"],
       figure: { src: "images/tinyml-pipeline.png", label: "Concept", alt: "Four steps: listen on a microcontroller, process with TinyML, send audio to the cloud on trigger, process with a large model", caption: "Why wake words matter: the device listens with TinyML and wakes a large cloud model only on a trigger." },
@@ -818,26 +910,48 @@ const SITE = {
     },
   ],
 
+  // Numbered as in the CV. group sets the heading; status says where the paper stands; href links the project.
   publications: [
     {
-      key: "C1",
+      key: "1", group: "Journal manuscripts",
+      authors: "**D. J. Lee**, J. Han, and Y. Lee",
+      title: "PACT: Page-Adaptive Calibrated Thresholding for In-Storage Detection in Low-Power Sensor Nodes",
+      venue: "IEEE Embedded Systems Letters",
+      date: "2026",
+      status: "Submitted",
+      href: "#pact",
+    },
+    {
+      key: "2", group: "Journal manuscripts",
+      authors: "**D. J. Lee**, W. Youn, and M. Je",
+      title: "Simultaneous Four-Channel Time-Domain Capacitance-to-Digital Conversion with a Single Quadrature Phase Swing-Boosted RC Oscillator for Droplet Velocimetry",
+      venue: "Journal of Semiconductor Technology and Science (JSTS)",
+      date: "2026",
+      status: "Under review",
+      href: "#cdc",
+    },
+    {
+      key: "3", group: "Conference papers and presentations",
       authors: "**D. J. Lee**, W. Youn, and M. Je",
       title: "A Quad-Channel Simultaneous-Sampling CDC Based on a Quadrature-Phase Swing-Boosted RC Oscillator",
       venue: "IEIE Fall Conference 2026, Undergraduate Paper Competition",
       date: "Nov. 2026",
       status: "Accepted",
+      href: "#cdc",
     },
     {
-      key: "P1",
+      key: "4", group: "Conference papers and presentations",
       authors: "**D. J. Lee**, A. Ortega, H. Schulz-Hildebrandt, B. Davis, and G. J. Tearney",
       title: "Circumferential Scanning µOCT Probe for Real-Time Guidance in Deep Brain Stimulation",
       venue: "Poster, HST-Wellman Summer Institute for Biomedical Optics, Boston, MA",
       date: "Aug. 2026",
       status: "Presented",
+      href: "#uoct",
     },
   ],
 
   news: [
+    { date: "Nov. 2026", text: "Journal status: [PACT](#pact) is submitted to *IEEE Embedded Systems Letters*, and the journal version of my four-channel CDC is under review at *JSTS*." },
     { date: "Oct. 2026", text: "My B.S. thesis paper on a quad-channel CDC was accepted by the IEIE Fall Conference 2026." },
     { date: "Aug. 2026", text: "Presented a poster on the circumferential-scanning µOCT probe at the HST-Wellman Summer Institute, Boston." },
     { date: "Jun. 2026", text: "Joined the Tearney Lab at Massachusetts General Hospital as a summer research intern." },
@@ -850,8 +964,8 @@ const SITE = {
     // A photo beside the paragraphs. Add a caption (for example where it was taken) or leave it empty.
     photo: { src: "images/about.JPG", alt: "David walking along a canal lined with half-timbered houses at sunset", caption: "" },
     paragraphs: [
-      "I grew up in the U.S. and moved to Korea at ten, which made me curious about how large systems work. A volunteer trip to Myanmar with Scientists and Engineers Without Borders, where our team installed solar power and water treatment systems at rural schools, turned that curiosity toward engineering. It also gave me a lasting direction: use engineering to make real-world impact.",
-      "At KAIST I moved step by step toward the physical world, from ML algorithms to on-device AI, hardware architecture, integrated circuits, and sensor devices. I paused my studies to serve in the Republic of Korea Army as a squad leader and combat fitness instructor, and I am on track to graduate after three and a half years of study. My summer at MGH showed me how multidisciplinary, translational research reaches patients, and it strengthened my goal of building intelligent hardware for medicine and beyond.",
+      "My first lesson in interfaces came long before I designed one on a chip. I grew up in the U.S. and moved to Korea at ten, which taught me to work across languages and cultures. As a volunteer with Scientists and Engineers Without Borders in Myanmar, I helped install solar power and water treatment systems at a rural school, and saw that engineering matters most when it fits what people need.",
+      "At KAIST I moved step by step toward the physical world, from ML algorithms to on-device AI, hardware architecture, integrated circuits and sensor devices. I paused my studies to serve in the Republic of Korea Army as a sergeant, squad leader and combat fitness instructor, and I will graduate after three and a half years of study. My summer at MGH showed me how multidisciplinary, translational research reaches patients, and it strengthened my goal of building intelligent hardware for medicine and beyond.",
     ],
     how: { title: "How I work", text: "I aim for balanced designs. In my final semester at KAIST I run projects horizontally, from sensor to processor, and vertically, from application to transistor." },
     education: [
@@ -866,15 +980,16 @@ const SITE = {
     leadership: [
       { what: "**Reporter**, EE Newsletter, KAIST School of Electrical Engineering", when: "Mar. 2025 – Present" },
       { what: "**English Mentor**, KAIST Science Outreach Program (KSOP)", when: "Sep. 2025 – Jun. 2026" },
-      { what: "**KAIST Student Representative** (fully funded), ASPIRE League, Tokyo", when: "Jun. 2025" },
-      { what: "**Korean Military Service**, Capital Defense Command, Republic of Korea Army", when: "Aug. 2023 – Feb. 2025" },
+      { what: "**KAIST Student Representative**, ASPIRE League Undergraduate Engineering Design Challenge, Tokyo (full participation grant)", when: "Jun. 2025" },
+      { what: "**Korean Buddy**, KAIST International Scholar and Student Services", when: "Mar. 2025 – Jun. 2025" },
+      { what: "**Military Service**, Capital Defense Command, Republic of Korea Army (sergeant; squad leader and combat fitness instructor)", when: "Aug. 2023 – Feb. 2025" },
       { what: "**Korean Student Representative** (fully funded), KOFST Young Generation Forum", when: "Jul. 2023" },
-      { what: "**Selected Trainee**, Samsung Electronics Shining Star Program", when: "Feb. 2023" },
+      { what: "**Shining Star Program Trainee**, Samsung Electronics", when: "Feb. 2023" },
       { what: "**Student Volunteer**, Scientists and Engineers Without Borders, Myanmar", when: "Jan. 2018" },
     ],
     honors: [
       { what: "**Undergraduate Paper Award**, The Institute of Electronics and Information Engineers (IEIE)", when: "2026"},
-      { what: "**Elite Soldier Award**, Republic of Korea Army", when: "2024" },
+      { what: "**Special Warrior Award**, Republic of Korea Army (ROKA)", when: "2024" },
       { what: "**KAIST Science Gifted Student Scholarship**, KAIST", when: "2021" },
       { what: "**Dong-gu Education Foundation Scholarship**, Daegu Metropolitan City", when: "2021" },
     ],
@@ -953,7 +1068,7 @@ const SITE = {
     const el = $("#highlights");
     if (!show("highlights") || !(S.highlights || []).length) { el.remove(); return; }
     el.innerHTML = `<div class="wrap"><div class="highlights">${S.highlights.map((h) => `
-      <a class="hl" href="${esc(h.href || "#hero")}"><span class="v">${esc(h.value)}</span> <span class="u">${esc(h.unit || "")}</span><span class="l">${md(h.label)}</span></a>`).join("")}</div></div>`;
+      <a class="hl" href="${esc(h.href || "#hero")}"><span class="top"><span class="v">${esc(h.value)}</span><span class="u">${esc(h.unit || "")}</span></span><span class="l">${md(h.label)}</span>${h.basis ? `<span class="b">${esc(h.basis)}</span>` : ""}</a>`).join("")}</div></div>`;
   }
 
   function head(o) {
@@ -979,7 +1094,7 @@ const SITE = {
       const num = (n) => (n ? `<span class="ev-n">${esc(String(n))}</span>` : "");
       const src = (o) => (o.source ? `<p class="source">Source: ${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${md(o.source)}</a>` : md(o.source)}</p>` : "");
       const charts = (e.charts || []).filter((c) => CHARTS[c.kind]).map((c) => `<figure class="fig"><p class="fig-title">${num(c.n)}<span>${md(c.title)}</span></p><div class="fig-scroll">${CHARTS[c.kind](c, false)}${CHARTS[c.kind](c, true)}</div>${c.caption ? `<figcaption>${md(c.caption)}</figcaption>` : ""}</figure>`).join("");
-      const stats = (e.stats || []).map((s) => `<div class="stat"><span class="num">${esc(s.value)}</span><div><p>${num(s.n)} ${md(s.text)}</p>${src(s)}</div></div>`).join("");
+      const stats = (e.stats || []).map((s) => `<div class="stat${s.own ? " own" : ""}"><span class="num">${esc(s.value)}</span><div><p>${num(s.n)} ${md(s.text)}</p>${src(s)}</div></div>`).join("");
       evidence = `<div class="ev-head">${e.eyebrow ? `<p class="eyebrow">${esc(e.eyebrow)}</p>` : ""}<h3>${md(e.title)}</h3>${e.intro ? `<p class="intro">${md(e.intro)}</p>` : ""}</div>
         ${charts ? `<div class="ev-grid">${charts}</div>` : ""}${stats ? `<div class="stats-row">${stats}</div>` : ""}`;
     }
@@ -992,7 +1107,7 @@ const SITE = {
     const stages = (t.stages || []).map((st, i) => `
       <div class="stage">
         <div class="stage-head"><span class="n">${i + 1}</span>${esc(st.name)}</div>
-        ${(st.cards || []).map((c) => `<a class="tcard" href="${esc(c.href || "#research")}"><span class="proj">${esc(c.project)}</span><span class="lesson">${md(c.lesson)}</span><span class="ev">${md(c.evidence)}</span></a>`).join("")}
+        ${(st.cards || []).map((c) => `<a class="tcard" href="${esc(c.href || "#research")}"><span class="proj">${esc(c.project)}</span>${c.lesson ? `<span class="lesson">${md(c.lesson)}</span>` : ""}<span class="ev">${md(c.evidence)}</span></a>`).join("")}
       </div>`).join("");
     el.innerHTML = `<div class="wrap">${head(t)}<div class="thread">${stages}</div>
       ${t.goal ? `<div class="goal"><div class="goal-line" aria-hidden="true"></div><p>${md(t.goal)}</p></div>` : ""}</div>`;
@@ -1004,7 +1119,7 @@ const SITE = {
     const uid = "f" + (++figCount);
     let inner = "";
     if (f.diagram && DIAGRAMS[f.diagram]) inner = `<div class="fig-scroll">${DIAGRAMS[f.diagram](uid)}</div>`;
-    else if (f.chart) inner = `<div class="fig-scroll">${groupedBars(f.chart)}</div>`;
+    else if (f.chart) inner = `<div class="fig-scroll">${chartHTML(f.chart)}</div>`;
     else if (f.src) inner = zoomImg(f);
     if (!inner) return "";
     return `<figure class="fig">${inner}${f.caption ? `<figcaption>${md(f.caption)}</figcaption>` : ""}</figure>`;
@@ -1018,7 +1133,7 @@ const SITE = {
     const panels = list.map((f, i) => {
       const inner = f.src ? zoomImg(f)
         : f.diagram && DIAGRAMS[f.diagram] ? `<div class="fig-scroll">${DIAGRAMS[f.diagram](id + "d" + i)}</div>`
-        : f.chart ? `<div class="fig-scroll">${groupedBars(f.chart)}</div>` : "";
+        : f.chart ? `<div class="fig-scroll">${chartHTML(f.chart)}</div>` : "";
       const hint = f.src ? ` <span class="zoom-hint">Select the image to enlarge it.</span>` : "";
       return `<figure class="fig" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}"${i ? " hidden" : ""}>${inner}${f.caption || hint ? `<figcaption>${f.caption ? md(f.caption) : ""}${hint}</figcaption>` : ""}</figure>`;
     }).join("");
@@ -1086,6 +1201,7 @@ const SITE = {
       <div class="proj-main">
         <h4>${md(p.title)}${p.tag ? ` <span class="tag">${esc(p.tag)}</span>` : ""}</h4>
         ${p.dates ? `<p class="proj-dates">${esc(p.dates)}</p>` : ""}
+        ${p.lede ? `<p class="lede">${md(p.lede)}</p>` : ""}
         <ul class="bullets">${(p.bullets || []).map((b) => `<li>${md(b)}</li>`).join("")}</ul>
         ${(p.tools || []).length ? `<div class="tools" aria-label="Tools">${p.tools.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
       </div>
@@ -1118,15 +1234,24 @@ const SITE = {
   function renderPublications() {
     const el = $("#publications");
     if (!show("publications")) { el.remove(); return; }
-    const pubs = (S.publications || []).map((p) => `
+    // Papers are listed in CV order under their group headings (journal manuscripts, conference papers...).
+    const pubItem = (p) => `
       <li class="pub"><span class="key">[${esc(p.key)}]</span><div>
-        <div class="title">${md(p.title)}${p.status ? `<span class="status-tag">${esc(p.status)}</span>` : ""}</div>
+        <div class="title">${md(p.title)}${p.status ? `<span class="status-tag${/accepted|published/i.test(p.status) ? " ok" : ""}">${esc(p.status)}</span>` : ""}</div>
         <div class="authors">${md(p.authors)}</div>
-        <div class="venue"><em>${md(p.venue)}</em>${p.date ? `, ${esc(p.date)}` : ""}</div>
-      </div></li>`).join("");
+        <div class="venue"><em>${md(p.venue)}</em>${p.date ? `, ${esc(p.date)}` : ""}${p.href ? ` · <a href="${esc(p.href)}">project</a>` : ""}</div>
+      </div></li>`;
+    const groups = [];
+    (S.publications || []).forEach((p) => {
+      const name = p.group || "";
+      let g = groups.find((x) => x.name === name);
+      if (!g) groups.push((g = { name, items: [] }));
+      g.items.push(p);
+    });
+    const pubs = groups.map((g) => `${g.name ? `<h3 class="pub-group">${esc(g.name)}</h3>` : ""}<ol class="pubs">${g.items.map(pubItem).join("")}</ol>`).join("");
     const news = (S.news || []).map((n) => `<li><time>${esc(n.date)}</time><span>${md(n.text)}</span></li>`).join("");
     el.innerHTML = `<div class="wrap"><div class="pub-news">
-      <div><h2 class="subhead">Publications & presentations</h2><ol class="pubs">${pubs}</ol></div>
+      <div><h2 class="subhead">Publications & presentations</h2>${pubs}</div>
       ${news ? `<div id="news"><h2 class="subhead">News</h2><ul class="news">${news}</ul></div>` : ""}
     </div></div>`;
   }
@@ -1175,7 +1300,7 @@ const SITE = {
 
   function renderNav() {
     const nav = $("#nav");
-    const items = [["vision", "Vision"], ["thread", "Thread"], ["research", "Research"], ["projects", "Projects"], ["publications", "Publications"], ["about", "About"], ["contact", "Contact"]]
+    const items = [["thread", "Overview"], ["vision", "Vision"], ["research", "Research"], ["projects", "Projects"], ["publications", "Publications"], ["about", "About"], ["contact", "Contact"]]
       .filter(([id]) => document.getElementById(id));
     nav.innerHTML = items.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
     const links = items.map(([id]) => ({ id, a: nav.querySelector(`a[href="#${id}"]`), el: document.getElementById(id) }));
@@ -1260,6 +1385,54 @@ const SITE = {
       s += `<text x="${L + i * gw + gw / 2}" y="${B + 16}" text-anchor="middle" class="lbl">${esc(cat)}</text>`;
     });
     if (c.xTitle) s += `<text x="${(L + R) / 2}" y="${B + 38}" text-anchor="middle" class="lbl">${esc(c.xTitle)}</text>`;
+    return s + `</svg>`;
+  }
+
+  // Project charts: "bars" (grouped bars), "cost" (log-scale panels with ranges), "f1" (scores with a side column).
+  function chartHTML(c) {
+    if (!c) return "";
+    if (c.type === "cost") return costBars(c);
+    if (c.type === "f1") return f1Bars(c);
+    return groupedBars(c);
+  }
+
+  // Log-scale panels stacked on shared row labels. Each value is [low, high, label]; the light end of a bar spans the range.
+  function costBars(c) {
+    const W = 520, L = 182, R = 444, rh = 24, n = c.rows.length, ph = 22 + n * rh + 24, gap = 16;
+    const H = c.panels.length * ph + (c.panels.length - 1) * gap;
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="dg chart" role="img" aria-label="${esc(c.ariaLabel || "Bar chart")}">`;
+    c.panels.forEach((p, k) => {
+      const y0 = k * (ph + gap), lo = Math.log10(p.min), hi = Math.log10(p.max), top = y0 + 22, bot = top + n * rh;
+      const X = (v) => L + ((Math.log10(Math.max(v, p.min)) - lo) / (hi - lo)) * (R - L);
+      s += `<text x="0" y="${y0 + 13}" class="ttl">${esc(p.title)}</text>`;
+      p.ticks.forEach(([v, lab]) => { const x = X(v).toFixed(1); s += `<line x1="${x}" y1="${top - 2}" x2="${x}" y2="${bot}" class="grid"/><text x="${x}" y="${bot + 15}" text-anchor="middle" class="lbl">${esc(lab)}</text>`; });
+      s += `<line x1="${L}" y1="${top - 2}" x2="${L}" y2="${bot}" class="axis"/>`;
+      c.rows.forEach((r, i) => {
+        const [a, b, lab] = p.values[i], y = top + i * rh, xa = X(a), xb = X(b);
+        s += `<text x="${L - 10}" y="${y + 15}" text-anchor="end" class="lbl${r.strong ? " em" : ""}">${esc(r.label)}</text>`;
+        s += `<rect x="${L}" y="${y + 5}" width="${(xa - L).toFixed(1)}" height="13" rx="2" class="${tone(r.tone)}"><title>${esc(r.label)}: ${esc(lab)}</title></rect>`;
+        if (xb - xa > 0.5) s += `<rect x="${xa.toFixed(1)}" y="${y + 5}" width="${(xb - xa).toFixed(1)}" height="13" rx="2" class="${tone(r.tone)} range"/>`;
+        s += `<text x="${(xb + 6).toFixed(1)}" y="${y + 15}" class="val">${esc(lab)}</text>`;
+      });
+    });
+    return s + `</svg>`;
+  }
+
+  // Horizontal F1 bars (0 to 1) with a second value per row in a right-hand column.
+  function f1Bars(c) {
+    const W = 520, L = 182, R = 386, T = 40, rh = 24, n = c.rows.length, B = T + n * rh, H = B + 26;
+    const X = (v) => L + v * (R - L);
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="dg chart" role="img" aria-label="${esc(c.ariaLabel || "Bar chart")}">`;
+    s += `<text x="${L}" y="14" class="ttl">mean F1, one k for all</text>`;
+    s += `<text x="${W - 2}" y="14" text-anchor="end" class="lbl">false events after noise</text><text x="${W - 2}" y="28" text-anchor="end" class="lbl">doubles (synthetic logs)</text>`;
+    [0, 0.25, 0.5, 0.75, 1].forEach((v) => { const x = X(v).toFixed(1); s += `<line x1="${x}" y1="${T - 4}" x2="${x}" y2="${B}" class="${v ? "grid" : "axis"}"/><text x="${x}" y="${B + 15}" text-anchor="middle" class="lbl">${v}</text>`; });
+    c.rows.forEach((r, i) => {
+      const y = T + i * rh, x = X(r.f1);
+      s += `<text x="${L - 10}" y="${y + 15}" text-anchor="end" class="lbl${r.strong ? " em" : ""}">${esc(r.label)}</text>`;
+      s += `<rect x="${L}" y="${y + 5}" width="${(x - L).toFixed(1)}" height="13" rx="2" class="${tone(r.tone)}"><title>${esc(r.label)}: F1 ${r.f1}</title></rect>`;
+      s += `<text x="${(x + 6).toFixed(1)}" y="${y + 15}" class="val">${r.f1.toFixed(2)}</text>`;
+      s += `<text x="${W - 2}" y="${y + 15}" text-anchor="end" class="${r.strong ? "acc" : "val"}">${esc(r.step)}</text>`;
+    });
     return s + `</svg>`;
   }
 
@@ -1486,6 +1659,33 @@ const SITE = {
         const y = 474 + i * 22;
         s += `<rect x="292" y="${y - 10}" width="12" height="12" rx="2" class="${cls}"/><text x="312" y="${y}" class="pf-t">${t}</text>`;
       });
+      return s + `</svg>`;
+    },
+    // PACT: the sensor-node SoC with detection on the flash read path (redrawn from Fig. 1(a) of the paper).
+    pact(uid) {
+      const a = "ah-" + uid, W = 520, H = 276;
+      let s = `<svg viewBox="0 0 ${W} ${H}" class="dg" role="img" aria-label="PACT node SoC on an Artix-7 FPGA at 50 MHz: a RISC-V core and a UART on an AHB-Lite bus, an emulated NAND flash log with a page register, and a detection accelerator fed by DMA. The host sends a page range and the knob k; only events, 8 bytes each, go back over the link. The sensor and ADC are not prototyped, and raw samples never leave the node.">${defs(a)}`;
+      const blk = (x, y, w, h, t1, t2, cls) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="${cls || "box"}"/><text x="${x + w / 2}" y="${y + (t2 ? h / 2 - 3 : h / 2 + 4)}" text-anchor="middle" class="strong">${t1}</text>${t2 ? `<text x="${x + w / 2}" y="${y + h / 2 + 13}" text-anchor="middle" class="lbl">${t2}</text>` : ""}`;
+      s += `<rect x="86" y="28" width="292" height="236" rx="10" class="chip"/><text x="100" y="47" class="eyb">NODE SoC · ARTIX-7 FPGA, 50 MHz</text>`;
+      // sensor and ADC (not prototyped) feeding the log
+      s += `<rect x="6" y="176" width="66" height="46" rx="6" class="box dash"/><text x="39" y="195" text-anchor="middle" class="strong">Sensor</text><text x="39" y="211" text-anchor="middle" class="lbl">+ ADC</text><text x="39" y="238" text-anchor="middle" class="lbl">not built</text>`;
+      s += `<line x1="72" y1="199" x2="98" y2="199" class="wire" marker-end="url(#${a})"/><text x="85" y="192" text-anchor="middle" class="lbl">log</text>`;
+      // core, UART and the AHB-Lite bus
+      s += blk(100, 60, 148, 48, "RISC-V core", "firmware: baseline, τ") + blk(262, 60, 104, 48, "UART", "radio stand-in");
+      s += `<line x1="100" y1="128" x2="366" y2="128" class="bus"/><text x="100" y="147" class="lbl">AHB-Lite</text>`;
+      s += `<line x1="174" y1="108" x2="174" y2="126" class="wire"/><line x1="314" y1="108" x2="314" y2="126" class="wire"/>`;
+      // flash log with its page register, DMA, and the accelerator
+      s += `<rect x="100" y="160" width="124" height="80" rx="6" class="box"/><text x="162" y="182" text-anchor="middle" class="strong">NAND flash log</text><text x="162" y="198" text-anchor="middle" class="lbl">64 × 4-KB pages</text>`;
+      s += `<rect x="112" y="210" width="100" height="20" rx="3" class="box"/><text x="162" y="224" text-anchor="middle" class="lbl">page register</text>`;
+      s += `<line x1="224" y1="199" x2="254" y2="199" class="wire" marker-end="url(#${a})"/><text x="239" y="192" text-anchor="middle" class="lbl">DMA</text>`;
+      s += `<rect x="256" y="156" width="110" height="84" rx="6" class="box-acc"/><text x="311" y="178" text-anchor="middle" class="strong">Detection</text><text x="311" y="194" text-anchor="middle" class="strong">accelerator</text><text x="311" y="212" text-anchor="middle" class="lbl">16-tap filter</text><text x="311" y="227" text-anchor="middle" class="lbl">3 passes/page</text>`;
+      s += `<line x1="311" y1="156" x2="311" y2="132" class="wire" marker-end="url(#${a})"/><text x="318" y="148" class="lbl">events</text>`;
+      // host link: page range and k in, events out
+      s += blk(440, 60, 76, 48, "Gateway", "host");
+      s += `<line x1="366" y1="74" x2="438" y2="74" class="wire" marker-end="url(#${a})"/><text x="409" y="67" text-anchor="middle" class="acc">events</text>`;
+      s += `<line x1="440" y1="96" x2="368" y2="96" class="wire" marker-end="url(#${a})"/><text x="409" y="112" text-anchor="middle" class="lbl">pages, k</text>`;
+      s += `<text x="478" y="126" text-anchor="middle" class="lbl">8 B / event</text>`;
+      s += `<text x="232" y="257" text-anchor="middle" class="acc">raw samples never leave the node</text>`;
       return s + `</svg>`;
     },
     soc(uid) {
