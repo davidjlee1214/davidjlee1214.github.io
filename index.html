@@ -505,10 +505,10 @@ const SITE = {
       // { label: "GitHub", url: "https://github.com/..." },
     ],
     facts: [
-      ["Research area", "Adaptive mixed-signal sensor interfaces"],
-      ["First-author work", "2 journal submissions, 1 conference paper, 1 poster"],
+      ["Research area", "Circuits for edge intelligence"],
+      ["First-author work", "2 journal submissions,\n1 conference paper,\n1 poster"],
       ["GPA", "3.82 / 4.30, Cum Laude"],
-      ["Citizenship", "U.S. and Republic of Korea"],
+      ["Citizenship", "U.S. and\nRepublic of Korea"],
     ],
   },
 
@@ -537,7 +537,7 @@ const SITE = {
     pillars: [
       { title: "Problem", sub: "why it matters", text: "In my CO₂ sensor-node study, sensing and the radio used most of the energy, while running the LSTM on the node would take only 0.2–0.5% of its awake power. A better model cannot fix that. The sensor interface itself has to acquire and convert only what the task needs." },
       { title: "Approach", sub: "what I will do", text: "Co-design sensing, data conversion, local storage and inference so that the hardware acquires and processes only the information a decision needs. The model's confidence sets resolution, active channels and data retention, in mixed-signal ICs built up from the sensor interface." },
-      { title: "Application", sub: "where it is tested", text: "**Physical AI**: electronic skin, always-on monitoring\n**Medical devices**: implantable biosensors\n**Lab-on-chip**: microfluidic droplet sensing" },
+      { title: "Application", sub: "where it is tested", text: "**Physical AI**: electronic skin, always-on monitoring\n**Medical devices**: implantable biosensors\n**Bioinformatics**: microfluidic droplet sensing" },
     ],
     // The proposed solution. It is drawn in code (DIAGRAMS.loop further down), so it follows the page colors and dark mode.
     diagram: {
@@ -593,12 +593,12 @@ const SITE = {
         { project: "Ion-gel sensor readout · IOEL", lesson: "Know the sensor's physics before readout.", evidence: "MΩ series resistance limits the response to low frequencies (100 Hz–1 kHz), so a µs-scale readout underestimated it; a slower discharge and calibration gave a real-time array readout.", href: "#iongel" },
       ]},
       { name: "Read out & convert", cards: [
-        { project: "Phase noise → CDC · IMPACT", lesson: "Find the noise source, then design around it.", evidence: "ISF analysis showed that asymmetric edges upconvert flicker noise into jitter, which led to a relaxation oscillator and flicker-aware GRO TDCs.", href: "#cdc" },
+        { project: "Phase noise → CDC · IMPACT", lesson: "Find the noise source,\nthen design around it.", evidence: "ISF analysis showed that asymmetric edges upconvert flicker noise into jitter, which led to a relaxation oscillator and flicker-aware GRO TDCs.", href: "#cdc" },
         { project: "Quad-channel CDC · IMPACT", evidence: "A sensor in each cell of one quadrature RC oscillator, so all four convert every period. Simulated 0.102 fF in 5.95 µs at 110 µW; droplet velocity error 0.22% vs. up to 10.6% multiplexed.", href: "#cdc" },
       ]},
       { name: "Move & store", cards: [
         { project: "AI SoC on FPGA · AI-PIM", lesson: "Data movement, not compute, sets system performance.", evidence: "Memory bandwidth and clock-domain crossings were the real limits.", href: "#soc" },
-        { project: "In-storage detection SoC · PACT", lesson: "Send decisions, not raw data.", evidence: "Each flash page sets its own threshold when it is read, so only events are sent: 78–475× fewer bytes and, by estimate, ≥26× less energy.", href: "#pact" },
+        { project: "In-storage detection SoC · PACT", lesson: "Send decisions,\nnot raw data.", evidence: "Each flash page sets its own threshold when it is read, so only events are sent: 78–475× fewer bytes and, by estimate, ≥26× less energy.", href: "#pact" },
       ]},
       { name: "Infer", cards: [
         { project: "CO₂ breath LSTM", lesson: "ML pays off where deterministic models have weaknesses.", evidence: "Caught 92% of weak breaths vs. 68%, with about a third of the false alarms overall; running it on the node would take only 0.2–0.5% of its awake power.", href: "#co2" },
