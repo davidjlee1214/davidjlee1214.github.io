@@ -341,7 +341,7 @@ figure{margin:0}
 .pub-news{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px}
 .subhead{font-family:var(--f-display);font-weight:600;font-size:1.35rem;color:var(--ink);margin:0 0 14px}
 .pubs{list-style:none;margin:0;padding:0;display:grid;gap:18px}
-.pub{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:10px}
+.pub{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:10px;scroll-margin-top:72px}
 .pub .key{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);padding-top:2px}
 .pub .title{color:var(--ink);font-weight:500;line-height:1.45}
 .pub .authors,.pub .venue{font-size:.92rem;margin-top:2px}
@@ -506,7 +506,7 @@ const SITE = {
     ],
     facts: [
       ["Research area", "Circuits for edge intelligence"],
-      ["First-author work", "2 journal submissions,\n1 conference paper,\n1 poster"],
+      ["First-author work", "1 journal submission,\n1 conference paper,\n1 poster"],
       ["GPA", "3.82 / 4.30, Cum Laude"],
       ["Citizenship", "U.S. and\nRepublic of Korea"],
     ],
@@ -646,7 +646,7 @@ const SITE = {
             ["Crosstalk", "−25.4 dB"],
             ["Droplet velocity error", "0.22% (4:1 MUX: up to 10.6%)"],
           ],
-          specNote: "Schematic-level simulation, TT, 27 °C; resolution from transient-noise runs, droplet tracking from a noise-free transistor-level run. N is the number of periods averaged per conversion. Conference paper accepted (IEIE 2026); journal version under review (JSTS).",
+          specNote: "Schematic-level simulation, TT, 27 °C; resolution from transient-noise runs, droplet tracking from a noise-free transistor-level run. N is the number of periods averaged per conversion. Conference paper accepted (IEIE 2026).",
         },
         {
           id: "iongel",
@@ -911,9 +911,10 @@ const SITE = {
   ],
 
   // Numbered as in the CV. group sets the heading; status says where the paper stands; href links the project.
+  // id gives the entry its own link (yoursite/#id); pdf is a file in the papers/ folder next to this page.
   publications: [
     {
-      key: "1", group: "Journal manuscripts",
+      key: "1", group: "Journal manuscripts", id: "pub-pact", pdf: "papers/pact-esl-2026.pdf",
       authors: "**D. J. Lee**, J. Han, and Y. Lee",
       title: "PACT: Page-Adaptive Calibrated Thresholding for In-Storage Detection in Low-Power Sensor Nodes",
       venue: "IEEE Embedded Systems Letters",
@@ -922,16 +923,7 @@ const SITE = {
       href: "#pact",
     },
     {
-      key: "2", group: "Journal manuscripts",
-      authors: "**D. J. Lee**, W. Youn, and M. Je",
-      title: "Simultaneous Four-Channel Time-Domain Capacitance-to-Digital Conversion with a Single Quadrature Phase Swing-Boosted RC Oscillator for Droplet Velocimetry",
-      venue: "Journal of Semiconductor Technology and Science (JSTS)",
-      date: "2026",
-      status: "Under review",
-      href: "#cdc",
-    },
-    {
-      key: "3", group: "Conference papers and presentations",
+      key: "2", group: "Conference papers and presentations", id: "pub-ieie-2026", pdf: "papers/qsb-cdc-ieie-2026.pdf",
       authors: "**D. J. Lee**, W. Youn, and M. Je",
       title: "A Quad-Channel Simultaneous-Sampling CDC Based on a Quadrature-Phase Swing-Boosted RC Oscillator",
       venue: "IEIE Fall Conference 2026, Undergraduate Paper Competition",
@@ -940,7 +932,7 @@ const SITE = {
       href: "#cdc",
     },
     {
-      key: "4", group: "Conference papers and presentations",
+      key: "3", group: "Conference papers and presentations", id: "pub-uoct-poster", pdf: "papers/uoct-poster-2026.pdf",
       authors: "**D. J. Lee**, A. Ortega, H. Schulz-Hildebrandt, B. Davis, and G. J. Tearney",
       title: "Circumferential Scanning µOCT Probe for Real-Time Guidance in Deep Brain Stimulation",
       venue: "Poster, HST-Wellman Summer Institute for Biomedical Optics, Boston, MA",
@@ -951,7 +943,7 @@ const SITE = {
   ],
 
   news: [
-    { date: "Nov. 2026", text: "Journal status: [PACT](#pact) is submitted to *IEEE Embedded Systems Letters*, and the journal version of my four-channel CDC is under review at *JSTS*." },
+    { date: "Nov. 2026", text: "[PACT](#pact) is submitted to *IEEE Embedded Systems Letters*." },
     { date: "Oct. 2026", text: "My B.S. thesis paper on a quad-channel CDC was accepted by the IEIE Fall Conference 2026." },
     { date: "Aug. 2026", text: "Presented a poster on the circumferential-scanning µOCT probe at the HST-Wellman Summer Institute, Boston." },
     { date: "Jun. 2026", text: "Joined the Tearney Lab at Massachusetts General Hospital as a summer research intern." },
@@ -1236,10 +1228,10 @@ const SITE = {
     if (!show("publications")) { el.remove(); return; }
     // Papers are listed in CV order under their group headings (journal manuscripts, conference papers...).
     const pubItem = (p) => `
-      <li class="pub"><span class="key">[${esc(p.key)}]</span><div>
+      <li class="pub"${p.id ? ` id="${esc(p.id)}"` : ""}><span class="key">[${esc(p.key)}]</span><div>
         <div class="title">${md(p.title)}${p.status ? `<span class="status-tag${/accepted|published/i.test(p.status) ? " ok" : ""}">${esc(p.status)}</span>` : ""}</div>
         <div class="authors">${md(p.authors)}</div>
-        <div class="venue"><em>${md(p.venue)}</em>${p.date ? `, ${esc(p.date)}` : ""}${p.href ? ` · <a href="${esc(p.href)}">project</a>` : ""}</div>
+        <div class="venue"><em>${md(p.venue)}</em>${p.date ? `, ${esc(p.date)}` : ""}${p.pdf ? ` · <a href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF</a>` : ""}${p.href ? ` · <a href="${esc(p.href)}">project</a>` : ""}</div>
       </div></li>`;
     const groups = [];
     (S.publications || []).forEach((p) => {
