@@ -386,6 +386,8 @@ figure{margin:0}
 .dated li:last-child{border-bottom:1px solid var(--rule)}
 .dated .d{font-family:var(--f-mono);font-size:.76rem;color:var(--muted);white-space:nowrap;flex:none}
 .dated strong{color:var(--ink);font-weight:600}
+.dated li{scroll-margin-top:72px}
+.dated li:target{background:var(--surface-2)}
 @media (max-width:860px){.about-grid,.lists{grid-template-columns:1fr}}
 @media (max-width:480px){.dated li{flex-direction:column;gap:2px}}
 
@@ -979,11 +981,13 @@ const SITE = {
       { what: "**Shining Star Program Trainee**, Samsung Electronics", when: "Feb. 2023" },
       { what: "**Student Volunteer**, Scientists and Engineers Without Borders, Myanmar", when: "Jan. 2018" },
     ],
+    // pdf: a certificate in the awards/ folder next to this page; it shows as a "PDF" link.
+    // id gives the line its own link (yoursite/#id).
     honors: [
-      { what: "**Excellent Student Paper Award**, The Institute of Electronics and Information Engineers (IEIE)", when: "2026"},
-      { what: "**Special Warrior Award**, Republic of Korea Army (ROKA)", when: "2024" },
-      { what: "**KAIST Science Gifted Student Scholarship**, KAIST", when: "2021" },
-      { what: "**Dong-gu Education Foundation Scholarship**, Daegu Metropolitan City", when: "2021" },
+      { id: "award-ieie-2026", pdf: "awards/ieie-2026-paper-award.pdf", what: "**Excellent Student Paper Award**, The Institute of Electronics and Information Engineers (IEIE)", when: "2026"},
+      { id: "award-roka-2024", pdf: "awards/roka-2024-special-warrior.pdf", what: "**Special Warrior Award**, Republic of Korea Army (ROKA)", when: "2024" },
+      { id: "award-kaist-2021", pdf: "awards/kaist-2021-gifted-scholarship.pdf", what: "**KAIST Science Gifted Student Scholarship**, KAIST", when: "2021" },
+      { id: "award-donggu-2021", pdf: "awards/donggu-2021-scholarship.pdf", what: "**Dong-gu Education Foundation Scholarship**, Daegu Metropolitan City", when: "2021" },
     ],
   },
 
@@ -1249,7 +1253,7 @@ const SITE = {
   }
 
   function dated(items) {
-    return `<ul class="dated">${(items || []).map((i) => `<li><span>${md(i.what)}</span><span class="d">${esc(i.when || "")}</span></li>`).join("")}</ul>`;
+    return `<ul class="dated">${(items || []).map((i) => `<li${i.id ? ` id="${esc(i.id)}"` : ""}><span>${md(i.what)}${i.pdf ? ` · <a href="${esc(i.pdf)}" target="_blank" rel="noopener">PDF</a>` : ""}</span><span class="d">${esc(i.when || "")}</span></li>`).join("")}</ul>`;
   }
   function renderAbout() {
     const el = $("#about"), a = S.about;
