@@ -566,8 +566,8 @@ const SITE = {
         { project: "TinyML wake word", lesson: "Compression needs matching hardware.", evidence: "INT8 cut the model ~40%, but CPU unpacking stalled the speedup.", href: "#tinyml" },
         { project: "AI SoC on FPGA · AI-PIM", lesson: "Data movement can bottleneck computation.", evidence: "Memory bandwidth and clock-domain crossings, not compute, were the real limits.", href: "#soc" },
       ]},
-      { name: "Memory", lesson: "Memory organization shapes algorithm cost.", cards: [
-        { project: "PACT · memory-aware detection", lesson: "Let memory shape the algorithm.", evidence: "Aligning the calibration window to the NAND page kept F1 at 0.76 with one array read per page; shifted by half a page, it needs three.", href: "#pact" },
+      { name: "Memory", lesson: "Memory organization shapes algorithm design.", cards: [
+        { project: "PACT · memory-aware detection", lesson: "Let memory shape the algorithm.", evidence: "Reuse the NAND page register for three-pass calibration. Same F1 (0.76), 1 vs. 3 modeled array reads per page.", href: "#pact" },
       ]},
       { name: "Readout", lesson: "Resolution has a price and a limit.", cards: [
         { project: "Quad-channel CDC · IMPACT", lesson: "Make fidelity configurable; understand its limits.", evidence: "The period count trades resolution for time; flicker noise limits averaging. Simulated 0.102 fF in 6 µs at 110 µW.", href: "#cdc" },
@@ -594,13 +594,13 @@ const SITE = {
     diagram: {
       id: "loop",
       title: "Task-aware adaptive near-sensor SoC",
-      caption: "Proposed direction, not a fabricated chip. Solid arrows carry the signal; blue arrows report signal quality, noise, data statistics and decision risk to the controller; dashed red arrows set how much each stage senses, converts, keeps and computes.",
+      caption: "Proposed direction, not a fabricated chip. Solid arrows carry the signal; blue arrows report signal quality, noise, data statistics and decision risk to the controller; dashed red arrows set how much each stage senses, converts, keeps or retrieves, and computes.",
     },
     // A proposed direction that grows out of a finished project. Drawn with a dashed border, like the proposed chip above.
     next: {
       tag: "Proposed direction",
       title: "From PACT to task-aware sensory memory",
-      text: "PACT demonstrated one piece of the Local memory stage above: it keeps raw sensor data and extracts events with a filter and threshold chosen after recording. I want to extend this to hardware that retains sensory information and retrieves, processes or sends only what a later task needs. Collaborative miniature robots are one motivating case: after an unexpected interaction, a robot could ask its peers whether they recorded a related impact or contact, instead of exchanging whole recordings. This is a proposed direction; I have not built or tested it on robots.",
+      text: "PACT demonstrated one piece of the Local memory stage above: it retains raw sensor data and retrieves events with a filter and threshold chosen after recording, using calibration matched to the flash page. I want to extend this to hardware that retains sensory information and retrieves, processes or sends only what a later task needs. Collaborative miniature robots are one motivating case: after an unexpected interaction, a robot could ask its peers whether they recorded a related impact or contact, instead of exchanging whole recordings. This is a proposed direction; I have not built or tested it on robots.",
     },
   },
 
@@ -1524,14 +1524,14 @@ const SITE = {
     // Research vision: the task-aware adaptive near-sensor SoC. Two drawings of the same idea; CSS shows the
     // wide one on desktops and the tall one on phones, so the labels stay readable without sideways scrolling.
     loop(uid) {
-      const aria = "Proposed task-aware adaptive near-sensor SoC. Physical signals pass through a sensor, an analog front end and data converter, local memory and an inference engine on one chip, and only a decision with optional evidence leaves it. The stages report signal quality, noise, data statistics and estimated decision risk to a task-aware measurement controller, which also receives the task targets (reliability, latency, energy budget) and adapts sensing activity, conversion fidelity, data retention and compute precision by expected task benefit and cost. Objective: minimize end-to-end energy, including adaptation overhead, while meeting task reliability and latency requirements.";
+      const aria = "Proposed task-aware adaptive near-sensor SoC. Physical signals pass through a sensor, an analog front end and data converter, local memory and an inference engine on one chip, and only a decision with optional evidence leaves it. The stages report signal quality, noise, data statistics and estimated decision risk to a task-aware measurement controller, which also receives the task targets (reliability, latency, energy budget) and adapts sensing activity, conversion fidelity, data retention and retrieval, and compute precision by task benefit and cost. Objective: minimize end-to-end energy, including adaptation overhead, while meeting task reliability and latency requirements.";
       const mk = (a, f, b) => `<defs>${[[a, "ah"], [f, "ah-sig"], [b, "ah-fbk"]].map(([id, cls]) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="${cls}"/></marker>`).join("")}</defs>`;
       const box = (x, y, w, h, t1, t2, cls, t2cls) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="${cls || "box"}"/><text x="${x + w / 2}" y="${y + h / 2 - (t2 ? 4 : -4)}" text-anchor="middle" class="strong">${t1}</text>${t2 ? `<text x="${x + w / 2}" y="${y + h / 2 + 14}" text-anchor="middle" class="${t2cls || "lbl"}">${t2}</text>` : ""}`;
       const line = (x1, y1, x2, y2, cls, m) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" marker-end="url(#${m})"/>`;
       const stages = [
         ["Sensor", "sensing activity", "signal", "quality"],
         ["AFE / ADC", "conversion fidelity", "noise", ""],
-        ["Local memory", "data retention", "data", "statistics"],
+        ["Local memory", "retention &amp; retrieval", "data", "statistics"],
         ["Inference", "compute precision", "decision", "risk"],
       ];
 
@@ -1556,7 +1556,7 @@ const SITE = {
       w += line(842, 120, 882, 120, "wire", a);
       w += `<rect x="884" y="80" width="140" height="80" rx="8" class="box"/><text x="954" y="108" text-anchor="middle" class="strong">Decision</text><text x="954" y="127" text-anchor="middle" class="lbl">result + optional</text><text x="954" y="142" text-anchor="middle" class="lbl">evidence</text>`;
       w += `<rect x="210" y="246" width="632" height="62" rx="10" class="ctrl"/>`;
-      w += `<text x="526" y="272" text-anchor="middle" class="sig-t">Task-aware measurement controller</text><text x="526" y="291" text-anchor="middle" class="lbl">adapts acquisition, conversion, retention and computation by expected task benefit and cost</text>`;
+      w += `<text x="526" y="272" text-anchor="middle" class="sig-t">Task-aware measurement controller</text><text x="526" y="291" text-anchor="middle" class="lbl">adapts acquisition, conversion, memory access and computation by task benefit and cost</text>`;
       w += `<rect x="20" y="246" width="150" height="62" rx="8" class="box"/><text x="95" y="268" text-anchor="middle" class="strong">Task targets</text><text x="95" y="285" text-anchor="middle" class="lbl">reliability, latency,</text><text x="95" y="299" text-anchor="middle" class="lbl">energy budget</text>`;
       w += line(170, 277, 208, 277, "wire", a);
       w += `<rect x="20" y="346" width="1004" height="62" rx="10" class="obj"/><text x="38" y="369" class="eyb">OBJECTIVE</text>`;
