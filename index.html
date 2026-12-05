@@ -202,6 +202,12 @@ mark{color:inherit;background-color:transparent;background-image:linear-gradient
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .tools span{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:3px 8px}
 .side{display:grid;gap:18px;min-width:0}
+.beyond{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:.95rem;max-width:66ch}
+.beyond strong{color:var(--ink)}
+.more{grid-column:1/-1;min-width:0}
+.more-body{display:grid;gap:18px}
+.more-pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.more-pair{grid-template-columns:1fr}}
 .fig-row{grid-column:1/-1;display:grid;grid-template-columns:var(--cols,repeat(2,minmax(0,1fr)));gap:20px;align-items:start;min-width:0}
 @media (max-width:760px){.fig-row{grid-template-columns:1fr}}
 figure{margin:0}
@@ -486,7 +492,8 @@ body.cv-open{overflow:hidden}
      change the path here.
    - Colors and fonts: edit the tokens at the top of the <style> block.
 
-   Each project can also carry a lesson ({ title, text }) shown under its summary.
+   Each project can also carry a lesson ({ title, text }) shown under its summary, a closing
+   beyond paragraph ({ title, text }) and a details block of extra figures (see PACT).
 
    Formatting you can use inside any text:
      **bold**   *italic*   ==highlighted==   [link text](https://example.com)
@@ -769,20 +776,19 @@ const SITE = {
       title: "PACT: memory-aware event detection for low-power sensor nodes",
       tag: "First-author paper, submitted",
       dates: "Fall 2026 · grew out of a Digital SoC Design course project",
-      lede: "A detector that runs while a sensor node records must fix its criterion in advance. PACT keeps the raw log in NAND flash, detects events when the log is read, and fits its adaptive calibration to the flash page, so it needs neither a separate sample buffer nor repeated array reads.",
-      lesson: { title: "Let memory shape the algorithm.", text: "Fitting the calibration window and its three passes to the NAND page gave the same accuracy as a misaligned window with a third of the array reads and no extra buffer. The memory's physical organization is a design input, not just a place to keep data." },
+      lede: "When a sensor node records physical signals, the questions it will later need to answer may not yet be known. PACT keeps raw measurements in NAND flash and runs programmable event detection at query time, with its adaptive detector built around the existing NAND page register.",
+      lesson: { title: "Let memory shape the algorithm.", text: "A calibration window is both a statistical and an architectural choice. Hardware constraints can become algorithm design variables, not just implementation limits." },
       bullets: [
-        "**Programmable queries over stored data.** After recording, each query sets a page range, the 16 filter taps h and a threshold multiplier k; the raw log stays in flash, and only event positions and peaks come back.",
-        "**The page register is the calibration window.** One array read (tR) loads a page, and three passes over the page register give it its own baseline and noise scale, with no separate page buffer and no calibration state from earlier pages.",
-        "**Alignment isolates the co-design.** The same 4-KB window, aligned to the page or shifted by half a page, reaches the same mean F1 (0.76), but the shifted window must reopen both pages it straddles on passes 2 and 3: three array reads per page, or a 2-KB buffer to stay at one.",
-        "**Built and verified on an FPGA SoC.** A RISC-V SoC with emulated NAND and a 2,432-LUT accelerator matched the integer reference model bit for bit in 600+ runs. In a team of two, I led SoC integration, firmware and all board experiments.",
+        "**Programmable retrospective detection.** After recording, each query sets a page range, 16-tap FIR coefficients and threshold k.",
+        "**Memory-aware adaptive calibration.** One array read loads the page register; three passes estimate baseline and noise, then extract events, with no page buffer or earlier-page statistics.",
+        "**Verified FPGA implementation.** A RISC-V SoC with emulated NAND and a 2,432-LUT accelerator matched the integer model bit for bit in 600+ runs. In a team of two, I led SoC integration, firmware and board experiments.",
       ],
       tools: ["Verilog", "Vivado", "Arty A7-100T", "RISC-V firmware", "AHB-Lite", "DMA"],
-      // figures: tabs in the side column (the first is shown). figureRow: figures side by side under the text;
-      // give each a ratio (width / height) and they come out the same height.
+      // beyond: a short closing paragraph under the tools (a direction, not a result).
+      beyond: { title: "Beyond PACT.", text: "This work motivates my interest in task-aware sensory memory. Collaborative miniature robots, for example, could query stored motion, vibration and acoustic logs about past interactions. I want to explore how memory and computation can adapt to such tasks." },
       figures: [
-        { label: "Alignment", diagram: "align", caption: "Table IV of the paper, reference model at k = 3.5. The same 4-KB calibration window, aligned with the modeled flash page or shifted by half a page. Accuracy is unchanged, but the shifted window straddles two pages and must reopen both for passes 2 and 3 unless half a page is buffered. Aligned 1- and 2-KB windows also need one read per page; the page is the largest window that does. Flash energy is a datasheet estimate per 256-KB query without a buffer." },
-        { label: "Per-page threshold", src: "images/pact-page-threshold.png", alt: "Left: one ECG page with a stepped baseline, a threshold above it and detected beats; a zero-baseline threshold sits above all beats. Right: bytes sent versus the parameter k for the model, synthetic logs and real data", caption: "From the paper (Fig. 2). (a) One ECG page with the PACT baseline L and threshold L + τ; triangles mark detected beats. A drifting baseline lifts a zero-baseline threshold above every beat. (b) Bytes sent versus k: the closed-form model, 100 synthetic logs with Gaussian noise, and the median of the seven real signals. The model does not carry over to real, heavier-tailed noise, but the bytes still fall as k rises." },
+        { label: "Alignment", diagram: "align", caption: "Table IV of the paper (reference model, k = 3.5): the same 4-KB window of PACT's three-pass detector, aligned with the modeled flash page or shifted by half a page. Aligned 1- and 2-KB windows also need one read per page. Flash energy is a datasheet estimate." },
+        { label: "Calibration", diagram: "passes", caption: "One array read (tR) loads the page register. The accelerator then scans it three times, and RISC-V firmware forms the baseline candidates and sets the threshold between passes." },
         {
           label: "Accuracy",
           chart: {
@@ -797,7 +803,7 @@ const SITE = {
               { label: "PACT", f1: 0.76, step: "0.89", tone: "accent", strong: true },
             ],
           },
-          caption: "Table III of the paper: mean F1 with one k for all seven recording types, and false events in the 2,048 samples after the noise doubles (400 synthetic logs). PACT's accuracy is comparable to the tested running-statistics detectors, not higher. The fixed threshold tuned with the ground truth is an upper bound for fixed thresholds only and cannot be used in practice.",
+          caption: "Table III: mean F1 with one k for all seven recording types, and false events after the noise doubles (synthetic logs). PACT is comparable to the tested running-statistics detectors, not better. The tuned fixed threshold bounds fixed thresholds only.",
         },
         {
           label: "Data & energy",
@@ -816,25 +822,32 @@ const SITE = {
                 values: [[30.7, 30.7, "≥30.7 mJ"], [4.4, 4.7, "4.4–4.7 mJ"], [0.87, 1.18, "0.87–1.18 mJ"]] },
             ],
           },
-          caption: "Secondary result: one 64-page (256-KB) query at k = 3.5 (Table II of the paper). Raw upload is not the strongest baseline: running the same method in firmware already cuts the energy estimate 6.5–7×, and the accelerator brings it to 26–35×. At 92 kbit/s, the raw log takes 22.8 s on the link and the events 0.05–0.29 s. Energies are datasheet estimates (BLE radio, NAND flash, microcontroller); the light end of a bar spans the range.",
+          caption: "Secondary result (Table II): one 256-KB query at k = 3.5. Bytes come from the reference model, bit-exact on the board; energies are datasheet estimates. Running the same method in firmware already cuts the estimate 6.5–7× versus raw upload.",
         },
       ],
-      figureRow: [
-        { label: "Architecture", ratio: 3.28, src: "images/pact-architecture.png", alt: "Block diagram of the FPGA prototype: RISC-V core and UART on an AHB-Lite bus, an emulated NAND flash log with a page register, DMA at 200 MB/s and the detection accelerator; the sensor and ADC sit outside, and the host exchanges queries and events with the UART", caption: "From the paper (Fig. 1a). The sensor node on an Artix-7 FPGA: DMA streams each page from the flash log's page register into the detection accelerator, which sits next to the flash controller, not on the NAND die. Only events (8 bytes each) go to the host; a UART stands in for the radio, and the sensor and ADC are not prototyped." },
-        { label: "One page", ratio: 1.86, src: "images/pact-timing.png", alt: "Timeline of one page, 8,612 cycles or 172 microseconds: page read, pass 1 block sums, firmware baseline candidates, pass 2 residual sums, threshold selection, pass 3 event report", caption: "From the paper (Fig. 1b). One page takes 8,612 cycles (172 µs): one array read (tR) loads the page register, the accelerator scans it three times, and firmware forms the baseline candidates and sets the threshold between passes." },
-      ],
       specs: [
-        ["Query", "Page range, 16-tap filter h, threshold k"],
-        ["Calibration", "Per page: 1 array read (tR), 3 passes"],
-        ["Aligned vs. shifted", "F1 0.76 vs. 0.76; 1 vs. 3 reads/page"],
         ["Platform", "RISC-V SoC, Arty A7-100T, 50 MHz"],
         ["Accelerator", "2,432 LUTs (3.8%), 36 DSPs, no block RAM"],
+        ["Query", "Page range, 16-tap filter h, threshold k"],
         ["Verification", "Bit-exact vs. integer model, 600+ runs"],
         ["Accuracy, 7 types", "F1 0.76; running statistics 0.75–0.76"],
-        ["Event output (k = 3.5)", "0.23–1.28% of the raw bytes"],
-        ["Speed, energy", "42× vs. the same method in firmware; ≥26× vs. raw upload (estimate)"],
       ],
-      specNote: "NAND is emulated in block RAM with a modeled 4-KB page and tR = 50 µs, and a UART stands in for the radio. F1 and bytes come from the integer reference model, which matched every board run; flash and query energies are datasheet estimates. The 16-tap filter needs the last 15 samples of the preceding page for exact continuity; the prototype resets it. Manuscript submitted to *IEEE Embedded Systems Letters*.",
+      specNote: "NAND is emulated in block RAM with a modeled 4-KB page, and a UART stands in for the radio; energies are datasheet estimates. The filter needs the previous page's last 15 samples for exact continuity; the prototype resets it. Submitted to *IEEE Embedded Systems Letters*.",
+      // details: an always-visible block under the project with extra figures and specs.
+      details: {
+        title: "Implementation details",
+        figureRow: [
+          { label: "Architecture", ratio: 3.28, src: "images/pact-architecture.png", alt: "Block diagram of the FPGA prototype: RISC-V core and UART on an AHB-Lite bus, an emulated NAND flash log with a page register, DMA at 200 MB/s and the detection accelerator; the sensor and ADC sit outside, and the host exchanges queries and events with the UART", caption: "Fig. 1(a): DMA streams each page from the page register into the accelerator, which sits next to the flash controller, not on the NAND die. Only events (8 bytes each) go to the host." },
+          { label: "One page", ratio: 1.86, src: "images/pact-timing.png", alt: "Timeline of one page, 8,612 cycles or 172 microseconds: page read, pass 1 block sums, firmware baseline candidates, pass 2 residual sums, threshold selection, pass 3 event report", caption: "Fig. 1(b): one page takes 8,612 cycles (172 µs); only the first pass pays tR." },
+        ],
+        figure: { label: "Per-page threshold", src: "images/pact-page-threshold.png", alt: "Left: one ECG page with a stepped baseline, a threshold above it and detected beats; a zero-baseline threshold sits above all beats. Right: bytes sent versus the parameter k for the model, synthetic logs and real data", caption: "Fig. 2: (a) the per-page baseline L and threshold L + τ on one ECG page; (b) bytes sent versus k (the closed-form model assumes Gaussian noise)." },
+        specs: [
+          ["Flash log", "64 pages × 4 KB (emulated), tR = 50 µs"],
+          ["Per page", "8,612 cycles (172 µs), 3 passes"],
+          ["Event output (k = 3.5)", "0.23–1.28% of the raw bytes"],
+          ["Speed", "42× vs. the same method in firmware"],
+        ],
+      },
     },
     {
       id: "tapeout",
@@ -1194,6 +1207,16 @@ const SITE = {
   }
   /* Gallery: rows of images that share a height. ratio (width / height) is optional;
      the page measures each image when it loads and fixes the layout if it is missing or wrong. */
+  // A block under the project, always shown: an optional row of figures, then a figure beside a small spec table.
+  function detailsHTML(d) {
+    if (!d) return "";
+    const rowFigs = d.figureRow || [];
+    const cols = rowFigs.length && rowFigs.every((f) => +f.ratio > 0) ? ` style="--cols:${rowFigs.map((f) => `minmax(0,${+f.ratio}fr)`).join(" ")}"` : "";
+    const row = rowFigs.length ? `<div class="fig-row"${cols}>${rowFigs.map(figureHTML).join("")}</div>` : "";
+    const specs = (d.specs || []).length ? `<div class="spec-block"><table class="specs"><tbody>${d.specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${md(v)}</td></tr>`).join("")}</tbody></table></div>` : "";
+    const pair = d.figure || specs ? `<div class="more-pair">${figureHTML(d.figure)}${specs}</div>` : "";
+    return `<div class="more"><p class="gal-head">${esc(d.title || "Details")}</p><div class="more-body">${row}${pair}</div></div>`;
+  }
   function galleryHTML(g) {
     if (!g) return "";
     let rows = g.rows || [];
@@ -1258,10 +1281,12 @@ const SITE = {
         ${p.lesson ? `<div class="lesson-box"><p class="lesson-k">Lesson</p><p class="lesson-t">${md(p.lesson.title)}</p>${p.lesson.text ? `<p class="lesson-x">${md(p.lesson.text)}</p>` : ""}</div>` : ""}
         <ul class="bullets">${(p.bullets || []).map((b) => `<li>${md(b)}</li>`).join("")}</ul>
         ${(p.tools || []).length ? `<div class="tools" aria-label="Tools">${p.tools.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        ${p.beyond ? `<p class="beyond"><strong>${md(p.beyond.title)}</strong> ${md(p.beyond.text)}</p>` : ""}
       </div>
       ${side ? `<div class="side">${side}</div>` : ""}
       ${wide ? `<div class="wide-figs">${figs}</div>` : ""}
       ${row ? `<div class="fig-row"${rowCols}>${row}</div>` : ""}
+      ${detailsHTML(p.details)}
       ${galleryHTML(p.gallery)}
     </article>`;
   }
@@ -1695,37 +1720,57 @@ const SITE = {
     },
     // PACT, Table IV of the paper: the same 4-KB calibration window aligned with the flash page or shifted by half a page.
     align(uid) {
-      const W = 520, H = 292;
-      const aria = "Calibration window alignment, from Table IV of the PACT paper at k = 3.5. Three 4-KB flash pages are shown. The aligned window covers exactly one page; the window shifted by half a page straddles two. Mean F1: 0.76 aligned and 0.76 shifted. Array reads per page without a sample buffer: 1 aligned, 3 shifted. Sample buffer needed for one read per page: none aligned, 2 KB shifted. Estimated flash energy per 256-KB query without a buffer: 0.69 mJ aligned, 1.22 mJ shifted.";
+      const W = 520, H = 296;
+      const aria = "Calibration window alignment for PACT's three-pass detector, from Table IV of the paper at k = 3.5. The aligned 4-KB window covers exactly one flash page; the window shifted by half a page straddles two. Mean F1: 0.76 for both. Modeled array reads per page without a buffer: 1 aligned, 3 shifted. Buffer needed for one read per page: none aligned, 2 KB shifted. Estimated flash energy per 256-KB query: 0.69 mJ aligned, 1.22 mJ shifted.";
       let s = `<svg viewBox="0 0 ${W} ${H}" class="dg" role="img" aria-label="${aria}">`;
-      s += `<text x="0" y="14" class="ttl">Same accuracy, one array read per page instead of three</text>`;
-      // three flash pages
+      s += `<text x="0" y="14" class="ttl">Same detection accuracy, fewer array reads</text>`;
       const L = 150, pw = 118, top = 32, ya = 72, yb = 104, bh = 20;
       ["page n−1", "page n", "page n+1"].forEach((t, i) => {
         s += `<rect x="${L + i * pw}" y="${top}" width="${pw}" height="26" class="box"/><text x="${L + i * pw + pw / 2}" y="${top + 17}" text-anchor="middle" class="lbl">${t}</text>`;
       });
       s += `<text x="0" y="${top + 17}" class="lbl">flash pages, 4 KB</text>`;
-      // the two windows: aligned covers page n; shifted covers the second half of page n and the first of page n+1
       s += `<text x="0" y="${ya + 14}" class="acc">aligned (PACT)</text><rect x="${L + pw}" y="${ya}" width="${pw}" height="${bh}" rx="3" class="f-acc"/>`;
       s += `<text x="0" y="${yb + 14}" class="strong">shifted ½ page</text><rect x="${L + pw * 1.5}" y="${yb}" width="${pw}" height="${bh}" rx="3" class="f-b2"/>`;
-      // page boundaries drawn over the windows, so the straddle shows
       for (let i = 0; i <= 3; i++) s += `<line x1="${L + i * pw}" y1="${top}" x2="${L + i * pw}" y2="${yb + bh + 6}" class="guide"/>`;
-      // the comparison, as in Table IV
-      const c1 = 340, c2 = 455, t0 = 160, rh = 27;
-      s += `<text x="${c1}" y="${t0}" text-anchor="middle" class="acc">aligned</text><text x="${c2}" y="${t0}" text-anchor="middle" class="strong">shifted</text>`;
+      const c1 = 380, c2 = 475, t0 = 162, rh = 27;
+      s += `<text x="0" y="${t0}" class="lbl">three-pass detector</text><text x="${c1}" y="${t0}" text-anchor="middle" class="acc">aligned</text><text x="${c2}" y="${t0}" text-anchor="middle" class="strong">shifted</text>`;
       const rows = [
-        ["mean F1", "0.76", "0.76"],
-        [`array reads (t<tspan dy="3" font-size="9">R</tspan><tspan dy="-3">) per page</tspan>`, "1", "3"],
-        ["buffer for one read per page", "none", "2 KB"],
-        ["est. flash energy, 256-KB query", "0.69 mJ", "1.22 mJ"],
+        ["mean F1", "0.76", "0.76", true],
+        ["array reads per page (modeled), no buffer", "1", "3", true],
+        ["buffer for one read per page", "none", "2 KB", true],
+        ["est. flash energy, 256-KB query", "0.69 mJ", "1.22 mJ", false],
       ];
-      rows.forEach(([k, a, b], i) => {
+      s += `<rect x="0" y="${t0 + 10}" width="${W}" height="${rh}" class="obj"/>`;   // the equal F1 stands out
+      rows.forEach(([k, a, b, main], i) => {
         const y = t0 + 10 + i * rh;
         s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" class="grid"/>`;
-        s += `<text x="0" y="${y + 18}">${k}</text><text x="${c1}" y="${y + 18}" text-anchor="middle" class="acc">${a}</text><text x="${c2}" y="${y + 18}" text-anchor="middle" class="strong">${b}</text>`;
+        s += `<text x="6" y="${y + 18}" class="${main ? "" : "lbl"}">${k}</text><text x="${c1}" y="${y + 18}" text-anchor="middle" class="${main ? "acc" : "lbl"}">${a}</text><text x="${c2}" y="${y + 18}" text-anchor="middle" class="${main ? "strong" : "lbl"}">${b}</text>`;
       });
       const yEnd = t0 + 10 + rows.length * rh;
       s += `<line x1="0" y1="${yEnd}" x2="${W}" y2="${yEnd}" class="grid"/>`;
+      return s + `</svg>`;
+    },
+    // PACT calibration: one array read loads the page register; three passes reread the register, and firmware works between them.
+    passes(uid) {
+      const W = 520, H = 290, a = "pa-" + uid, b = "pb-" + uid;
+      const aria = "PACT calibration. One array read loads a page from the NAND array into the page register. The accelerator then reads the register three times: pass 1 accumulates block sums, from which RISC-V firmware forms five baseline candidates; pass 2 accumulates the residual sums of all candidates, from which firmware picks the baseline and sets the threshold tau; pass 3 compares each sample with tau and reports events with their position and peak. The passes reread the register, not the array, so there is no page buffer and no calibration state from earlier pages.";
+      let s = `<svg viewBox="0 0 ${W} ${H}" class="dg" role="img" aria-label="${aria}"><defs>${[[a, "ah"], [b, "f-acc"]].map(([id, cls]) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="${cls}"/></marker>`).join("")}</defs>`;
+      s += `<text x="0" y="14" class="ttl">One array read, three passes over the page register</text>`;
+      s += `<rect x="0" y="28" width="112" height="30" rx="5" class="box"/><text x="56" y="47" text-anchor="middle" class="strong">NAND array</text>`;
+      s += `<text x="132" y="40" class="lbl">passes reread the register, not the array:</text><text x="132" y="55" class="lbl">no page buffer, no state from earlier pages</text>`;
+      s += `<line x1="56" y1="58" x2="56" y2="98" class="trend" marker-end="url(#${b})"/>`;
+      s += `<text x="66" y="84" class="acc">1 array read (t<tspan dy="3" font-size="9">R</tspan><tspan dy="-3">)</tspan></text>`;
+      s += `<text x="229" y="118" text-anchor="middle" class="acc">accelerator</text><text x="429" y="118" text-anchor="middle" class="lbl em">RISC-V firmware</text>`;
+      s += `<rect x="0" y="100" width="112" height="180" rx="6" class="box"/><text x="56" y="182" text-anchor="middle" class="strong">page</text><text x="56" y="198" text-anchor="middle" class="strong">register</text><text x="56" y="218" text-anchor="middle" class="lbl">one 4-KB page</text>`;
+      const rows = [["pass 1", "block sums", "5 baseline candidates", false], ["pass 2", "residual sums", "pick baseline, set τ", false], ["pass 3", "compare to τ", "events (position, peak)", true]];
+      rows.forEach(([p, op, out, ev], i) => {
+        const y = 128 + i * 52, yc = y + 20;
+        s += `<line x1="112" y1="${yc}" x2="136" y2="${yc}" class="wire" marker-end="url(#${a})"/>`;
+        s += `<rect x="138" y="${y}" width="182" height="40" rx="6" class="box-acc"/><text x="229" y="${yc + 5}" text-anchor="middle"><tspan class="acc">${p}</tspan><tspan class="strong" dx="8">${op}</tspan></text>`;
+        s += `<line x1="320" y1="${yc}" x2="336" y2="${yc}" class="${ev ? "trend" : "wire"}" marker-end="url(#${ev ? b : a})"/>`;
+        s += ev ? `<text x="340" y="${yc + 5}" class="acc">${out}</text>`
+                : `<rect x="338" y="${y}" width="182" height="40" rx="6" class="box"/><text x="429" y="${yc + 5}" text-anchor="middle">${out}</text>`;
+      });
       return s + `</svg>`;
     },
     soc(uid) {
