@@ -561,7 +561,7 @@ const SITE = {
   // The CV opens in a viewer on this page. "pages" are images of each CV page.
   // To link a PDF hosted elsewhere (for example Google Drive), paste its link in externalUrl.
   cv: {
-    pages: ["cv-1.PNG", "cv-2.PNG"],
+    pages: ["cv-1.png", "cv-2.png"],
     pdf: "cv.pdf",
     filename: "David_Jeehwan_Lee_CV.pdf",
     externalUrl: "",
@@ -695,8 +695,8 @@ const SITE = {
           gallery: {
             rows: [
               [
-                { src: "images/iongel-concept.png", ratio: 0.685, kind: "Concept", caption: "Target use: pressure-sensing skin for a robot hand, made of layered ion-gel pixels.", alt: "Robot hand covered with sensor pads, zooming into the layered ion-gel sensor structure" },
-                { src: "images/iongel-sensor.png", ratio: 1.041, kind: "Device", caption: "The flexible ion-gel array and its ribbon traces.", credit: "Sensor fabricated by IOEL, KAIST.", alt: "Flexible transparent ion-gel sensor array with gold traces" },
+                { src: "images/iongel-concept.jpg", ratio: 0.685, kind: "Concept", caption: "Target use: pressure-sensing skin for a robot hand, made of layered ion-gel pixels.", alt: "Robot hand covered with sensor pads, zooming into the layered ion-gel sensor structure" },
+                { src: "images/iongel-sensor.jpg", ratio: 1.041, kind: "Device", caption: "The flexible ion-gel array and its ribbon traces.", credit: "Sensor fabricated by IOEL, KAIST.", alt: "Flexible transparent ion-gel sensor array with gold traces" },
                 { src: "images/iongel-setup.jpg", ratio: 1.0, kind: "My readout", caption: "The readout bench I built: Arduino, analog MUXes, and the PCap04 CDC, wired to the array.", alt: "Arduino and breadboards wired to the sensor array" },
               ],
               [
@@ -781,10 +781,10 @@ const SITE = {
             title: "Block diagrams I drew from the RTL",
             rows: [
               [
-                { src: "images/soc-hyperram-ctrl.PNG", ratio: 1.733, kind: "HyperRAM controller", caption: "The controller IP I ported: AXI memory and register channels, their clock-domain crossings, and the HyperBus interface.", alt: "Block diagram of the rpc2_ctrl HyperRAM controller" },
-                { src: "images/soc-digitaltop.PNG", ratio: 1.667, kind: "SoC top", caption: "RISC-V SoC top level: CLINT, PLIC and MMIO, and the subsystem with HyperRAM, NoC control, CDMA, and the clock/reset manager.", alt: "Block diagram of the alpriscv DigitalTop and subsystem" },
-                { src: "images/soc-cdma.PNG", ratio: 1.994, kind: "CDMA", caption: "DMA engine: descriptor handshake, read and write state machines, and its interrupt path to the PLIC.", alt: "Block diagram of the CDMA engine with descriptor and AXI state machines" },
-                { src: "images/soc-interrupts.PNG", ratio: 1.722, kind: "Interrupts", caption: "Interrupt routing I verified: peripherals → crossbar → PLIC → CPU trap handler, plus CLINT timer and software interrupts.", alt: "Block diagram of peripheral interrupts, interrupt crossbar, PLIC, CLINT and CPU core" },
+                { src: "images/soc-hyperram-ctrl.png", ratio: 1.733, kind: "HyperRAM controller", caption: "The controller IP I ported: AXI memory and register channels, their clock-domain crossings, and the HyperBus interface.", alt: "Block diagram of the rpc2_ctrl HyperRAM controller" },
+                { src: "images/soc-digitaltop.png", ratio: 1.667, kind: "SoC top", caption: "RISC-V SoC top level: CLINT, PLIC and MMIO, and the subsystem with HyperRAM, NoC control, CDMA, and the clock/reset manager.", alt: "Block diagram of the alpriscv DigitalTop and subsystem" },
+                { src: "images/soc-cdma.png", ratio: 1.994, kind: "CDMA", caption: "DMA engine: descriptor handshake, read and write state machines, and its interrupt path to the PLIC.", alt: "Block diagram of the CDMA engine with descriptor and AXI state machines" },
+                { src: "images/soc-interrupts.png", ratio: 1.722, kind: "Interrupts", caption: "Interrupt routing I verified: peripherals → crossbar → PLIC → CPU trap handler, plus CLINT timer and software interrupts.", alt: "Block diagram of peripheral interrupts, interrupt crossbar, PLIC, CLINT and CPU core" },
               ],
             ],
           },
@@ -995,7 +995,7 @@ const SITE = {
       gallery: {
         rows: [
           [
-            { src: "images/tinyml-pi.png", ratio: 1.332, kind: "Hardware", caption: "The listening device: a Raspberry Pi Zero wired to a microphone on a breadboard.", alt: "Raspberry Pi Zero wired to a breadboard and a microphone module" },
+            { src: "images/tinyml-pi.jpg", ratio: 1.332, kind: "Hardware", caption: "The listening device: a Raspberry Pi Zero wired to a microphone on a breadboard.", alt: "Raspberry Pi Zero wired to a breadboard and a microphone module" },
             { src: "images/tinyml-spectrograms.jpg", ratio: 1.259, kind: "Data", caption: "Spectrograms of recorded training clips.", alt: "Grid of nine audio spectrograms" },
             { src: "images/tinyml-loss.png", ratio: 1.622, kind: "Training", caption: "Training and validation loss over 20 epochs.", alt: "Training and validation loss curves" },
             { src: "images/tinyml-mae.png", ratio: 1.385, kind: "On the Pi", caption: "Float32 vs. INT8 error on the Pi for three test signals: close on sine and cosine, worse on the square wave.", alt: "Bar chart of MAE for Float32 and INT8 models on sine, cosine and square signals" },
@@ -1050,7 +1050,7 @@ const SITE = {
   about: {
     title: "About me",
     // A photo beside the paragraphs. Add a caption (for example where it was taken) or leave it empty.
-    photo: { src: "images/about.JPG", alt: "David walking along a canal lined with half-timbered houses at sunset", caption: "" },
+    photo: { src: "images/about.jpg", alt: "David walking along a canal lined with half-timbered houses at sunset", caption: "" },
     paragraphs: [
       "My first lesson in interfaces came long before I designed one on a chip. I grew up in the U.S. and moved to Korea at ten, which taught me to work across languages and cultures. As a volunteer with Scientists and Engineers Without Borders in Myanmar, I helped install solar power and water treatment systems at a rural school, and saw that engineering matters most when it fits what people need.",
       "At KAIST I moved step by step toward the physical world, from ML algorithms to on-device AI, hardware architecture, integrated circuits, sensors and silicon. I paused my studies to serve in the Republic of Korea Army as a sergeant, squad leader and combat fitness instructor, and I will graduate after three and a half years of study. My summer at MGH showed me how multidisciplinary, translational research reaches patients, and it strengthened my goal of building intelligent hardware that solves real problems in medicine and beyond.",
@@ -1295,7 +1295,7 @@ const SITE = {
         row.setAttribute("style", rowCap([...row.querySelectorAll(".gal-item")].map((f) => +f.dataset.r)));
         markSolo(fig.closest(".gallery"));
       };
-      if (img.complete) apply(); else img.addEventListener("load", apply, { once: true });
+      if (img.complete && img.naturalWidth) apply(); else img.addEventListener("load", apply);
     });
   }
 
@@ -1924,6 +1924,29 @@ const SITE = {
       }
     });
   }
+
+  /* ---------- Photos whose extension differs ----------
+     Web servers treat photo.PNG and photo.png as different files. If an image is not found, try the same
+     name with the other common extensions, and point its enlarge button at the file that loaded. */
+  const EXTS = [".png", ".PNG", ".jpg", ".JPG", ".jpeg", ".JPEG", ".webp", ".WEBP"];
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const src = img.getAttribute("src") || "", m = src.match(/^(.*)\.(png|jpe?g|webp)$/i);
+    if (!m) return;
+    const first = img.dataset.firstSrc || src, tried = (img.dataset.tried || first).split("|");
+    const next = EXTS.map((x) => m[1] + x).find((c) => !tried.includes(c));
+    if (!next) return;                                  // every extension tried: the file is missing
+    img.dataset.firstSrc = first;
+    img.dataset.tried = tried.concat(next).join("|");
+    img.src = next;
+  }, true);
+  document.addEventListener("load", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.firstSrc) return;
+    const btn = img.closest("[data-zoom]");
+    if (btn && btn.getAttribute("data-zoom") === img.dataset.firstSrc) btn.setAttribute("data-zoom", img.getAttribute("src"));
+  }, true);
 
   /* ---------- Boot ---------- */
   renderHero();
