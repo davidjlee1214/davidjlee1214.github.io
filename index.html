@@ -22,6 +22,7 @@
   --c1:#1D4E89; --c2:#0E7C78; --c3:#9C5D00; --c4:#A3346E;
   --bar-2:#8F9BAE; --bar-3:#CDD4DF;
   --on-strong:#FFFFFF; --scrim:rgba(14,40,65,.55); --sheet:#FFFFFF;
+  --logo-plate:transparent; --logo-pad:0px; --logo-radius:0px;
   --fig-sheath:#CDE8F6; --fig-rot:#F7CFB4; --fig-fiber:#F9D5D5; --fig-contact:#BFC5CE; --fig-cell:#F8C97A; --fig-cell-line:#D99A3E;
   --fig-array:#FBEFC9; --fig-cdc:#DDEFD6; --fig-mcu:#DCE5F3;
   /* Type */
@@ -41,6 +42,7 @@
     --c1:#8DB4F2; --c2:#4CC3BA; --c3:#E7B14C; --c4:#E87DB3;
     --bar-2:#64748A; --bar-3:#36475D;
     --on-strong:#0A121D; --scrim:rgba(0,0,0,.66); --sheet:#FFFFFF;
+    --logo-plate:#FFFFFF; --logo-pad:5px 8px; --logo-radius:6px;
     --fig-sheath:#1E4760; --fig-rot:#6E4630; --fig-fiber:#6B3440; --fig-contact:#4B5566; --fig-cell:#B9862F; --fig-cell-line:#D9A44E;
     --fig-array:#4A4128; --fig-cdc:#244330; --fig-mcu:#22334C;
     color-scheme:dark;
@@ -55,6 +57,7 @@
   --c1:#8DB4F2; --c2:#4CC3BA; --c3:#E7B14C; --c4:#E87DB3;
   --bar-2:#64748A; --bar-3:#36475D;
   --on-strong:#0A121D; --scrim:rgba(0,0,0,.66); --sheet:#FFFFFF;
+  --logo-plate:#FFFFFF; --logo-pad:5px 8px; --logo-radius:6px;
   --fig-sheath:#1E4760; --fig-rot:#6E4630; --fig-fiber:#6B3440; --fig-contact:#4B5566; --fig-cell:#B9862F; --fig-cell-line:#D9A44E;
     --fig-array:#4A4128; --fig-cdc:#244330; --fig-mcu:#22334C;
   color-scheme:dark;
@@ -190,6 +193,14 @@ mark{color:inherit;background-color:transparent;background-image:linear-gradient
 .entry-head .role{margin-top:4px;color:var(--text)}
 .entry-head .role .adv{color:var(--muted)}
 .entry-head .when{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);text-align:right;line-height:1.5}
+/* Institution logos: one height per logo (set in SITE.logos) so wide and compact marks look the same size.
+   In dark mode each sits on a small white plate; the corners are rounded only there, so no artwork is clipped. */
+.inst-logo{display:block;flex:none;box-sizing:content-box;height:var(--logo-h,28px);width:auto;max-width:none;padding:var(--logo-pad);background:var(--logo-plate);border-radius:var(--logo-radius)}
+.entry-meta{display:flex;align-items:center;gap:16px}
+.entry-meta .inst-logo + .when{padding-left:16px;border-left:1px solid var(--rule)}
+.proj-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 20px}
+.proj-head h4{flex:1 1 260px;min-width:0}
+.proj-head + .proj-dates{margin-top:6px}
 .project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px;align-items:start;scroll-margin-top:72px}
 .project + .project{padding-top:32px;border-top:1px dashed var(--rule-strong)}
 .project h4{font:600 1.15rem/1.35 var(--f-body);color:var(--ink);margin:0}
@@ -244,7 +255,7 @@ figure{margin:0}
 .zoom-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;width:100%;max-width:1680px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .zoom-body{overflow:auto;background:var(--sheet)}
 .zoom-body img{display:block;width:100%;min-width:900px;height:auto}
-@media (max-width:640px){.entry-head .when{text-align:left}}
+@media (max-width:640px){.entry-head .when{text-align:left}.entry-meta{width:100%}.proj-head{flex-direction:column;gap:8px}.proj-head h4{flex:none}}
 /* Bench galleries: photos, CAD, simulations and measurements from each project.
    Images in one row share a height; each row fills the width up to --gal-h tall. */
 .gallery{grid-column:1/-1;min-width:0;--gal-h:300px;--gal-gap:12px}
@@ -495,6 +506,9 @@ body.cv-open{overflow:hidden}
    Each project can also carry a lesson ({ title, text }) shown under its summary, a closing
    beyond paragraph ({ title, text }) and a details block of extra figures (see PACT).
 
+   Logos: add a file to images/logos/, describe it once under "logos" (h is its height on the
+   page in pixels, ratio its width / height), and write logo: "its-name" on a lab or a project.
+
    Formatting you can use inside any text:
      **bold**   *italic*   ==highlighted==   [link text](https://example.com)
    ===================================================================== */
@@ -531,6 +545,17 @@ const SITE = {
       ["GPA", "3.82 / 4.30, Cum Laude"],
       ["Citizenship", "U.S. and\nRepublic of Korea"],
     ],
+  },
+
+  // Institution logos shown beside lab and project titles. h: height on the page (px); ratio: width / height.
+  // Wide wordmarks get a smaller h than compact marks so that all of them look about the same size.
+  logos: {
+    "kaist-ee": { src: "images/logos/kaist-ee.png", alt: "KAIST School of Electrical Engineering", h: 27, ratio: 4.118 },
+    "impact-lab": { src: "images/logos/impact-lab.png", alt: "IMPACT Lab, KAIST", h: 23, ratio: 5.493 },
+    "ioel": { src: "images/logos/ioel.png", alt: "Integrated Organic Electronics Lab (IOEL), KAIST", h: 35, ratio: 2.434 },
+    "mgh-hms": { src: "images/logos/mgh-hms.png", alt: "Massachusetts General Hospital and Harvard Medical School", h: 35, ratio: 2.362 },
+    "kaist-aipim": { src: "images/logos/kaist-aipim.png", alt: "KAIST AI-PIM Semiconductor Design Research Center", h: 23, ratio: 5.556 },
+    "nnfc": { src: "images/logos/nnfc.png", alt: "National Nanofab Center (NNFC)", h: 36, ratio: 1.751 },
   },
 
   // The CV opens in a viewer on this page. "pages" are images of each CV page.
@@ -602,6 +627,7 @@ const SITE = {
   research: [
     {
       lab: "IMPACT Lab, KAIST",
+      logo: "impact-lab",
       role: "Undergraduate Researcher",
       advisor: "Advisor: Prof. Minkyu Je",
       dates: "Jan. 2026 – Present",
@@ -644,6 +670,7 @@ const SITE = {
           id: "iongel",
           title: "Flexible ion-gel pressure-sensor array readout",
           tag: "Collaboration with IOEL",
+          logo: "ioel",
           lede: "A 10×10 flexible ion-gel pressure-sensor array from KAIST's IOEL was measured pixel by pixel with an LCR meter. I built the readout that scans it automatically, and found why its first readings were too small.",
           lesson: { title: "Design readout around sensor physics.", text: "The converter was fast enough; the gel was not. Its MΩ series resistance decided how slowly each pixel had to be measured, so the readout had to follow the material, not the converter's datasheet." },
           bullets: [
@@ -682,6 +709,7 @@ const SITE = {
     },
     {
       lab: "Tearney Lab, Massachusetts General Hospital",
+      logo: "mgh-hms",
       role: "Research Intern",
       advisor: "Advisor: Prof. Guillermo J. Tearney · Harvard-MIT Health Sciences and Technology",
       dates: "Jun. – Aug. 2026",
@@ -726,6 +754,7 @@ const SITE = {
     },
     {
       lab: "AI-PIM Semiconductor Design Research Center, KAIST",
+      logo: "kaist-aipim",
       role: "Research Intern",
       advisor: "Funded by the Ministry of Science and ICT",
       dates: "Oct. – Dec. 2025",
@@ -767,6 +796,7 @@ const SITE = {
   projects: [
     {
       id: "pact",
+      logo: "kaist-ee",
       title: "PACT: memory-aware event detection for low-power sensor nodes",
       tag: "First-author paper, submitted",
       dates: "Fall 2026 · grew out of a Digital SoC Design course project",
@@ -845,6 +875,7 @@ const SITE = {
     },
     {
       id: "tapeout",
+      logo: "nnfc",
       title: "LDO regulator and ring-oscillator temperature sensor tape-out",
       tag: "Measured silicon",
       dates: "Fall 2026 · Analog IC Design",
@@ -893,6 +924,7 @@ const SITE = {
     },
     {
       id: "co2",
+      logo: "kaist-ee",
       title: "LSTM breath detection for a self-powered CO₂ sensor node",
       tag: "Deep learning",
       dates: "Summer 2025",
@@ -942,6 +974,7 @@ const SITE = {
     },
     {
       id: "tinyml",
+      logo: "kaist-ee",
       title: "TinyML wake-word detection on a Raspberry Pi",
       tag: "On-device AI",
       dates: "Fall 2025",
@@ -1091,6 +1124,13 @@ const SITE = {
     return String(v);
   }
   const tone = (t) => ({ accent: "f-acc", bar2: "f-b2", bar3: "f-b3", signal: "f-sig" }[t] || "f-b2");
+  // An institution logo: a name from SITE.logos, or { src, alt, h, ratio } given in place.
+  function logoHTML(ref) {
+    const l = typeof ref === "string" ? (S.logos || {})[ref] : ref;
+    if (!l || !l.src) return "";
+    const h = +l.h || 28, size = +l.ratio > 0 ? ` width="${Math.round(h * l.ratio)}" height="${h}"` : ` height="${h}"`;
+    return `<img class="inst-logo" src="${esc(l.src)}" alt="${esc(l.alt || "")}"${l.alt ? ` title="${esc(l.alt)}"` : ""}${size} style="--logo-h:${h}px" decoding="async">`;
+  }
 
   /* ---------- Section renderers ---------- */
   function renderHero() {
@@ -1269,7 +1309,7 @@ const SITE = {
     const rowCols = rowFigs.length && rowFigs.every((f) => +f.ratio > 0) ? ` style="--cols:${rowFigs.map((f) => `minmax(0,${+f.ratio}fr)`).join(" ")}"` : "";
     return `<article class="project${wide ? " wide" : ""}"${p.id ? ` id="${esc(p.id)}"` : ""}>
       <div class="proj-main">
-        <h4>${md(p.title)}${p.tag ? ` <span class="tag">${esc(p.tag)}</span>` : ""}</h4>
+        <div class="proj-head"><h4>${md(p.title)}${p.tag ? ` <span class="tag">${esc(p.tag)}</span>` : ""}</h4>${logoHTML(p.logo)}</div>
         ${p.dates ? `<p class="proj-dates">${esc(p.dates)}</p>` : ""}
         ${p.lede ? `<p class="lede">${md(p.lede)}</p>` : ""}
         ${p.lesson ? `<div class="lesson-box"><p class="lesson-k">Lesson</p><p class="lesson-t">${md(p.lesson.title)}</p>${p.lesson.text ? `<p class="lesson-x">${md(p.lesson.text)}</p>` : ""}</div>` : ""}
@@ -1292,7 +1332,7 @@ const SITE = {
       <div class="entry">
         <header class="entry-head">
           <div><h3>${md(e.lab)}</h3><p class="role">${md(e.role)}${e.advisor ? ` · <span class="adv">${md(e.advisor)}</span>` : ""}</p></div>
-          <p class="when">${esc(e.dates || "")}${e.place ? `<br>${esc(e.place)}` : ""}</p>
+          <div class="entry-meta">${logoHTML(e.logo)}<p class="when">${esc(e.dates || "")}${e.place ? `<br>${esc(e.place)}` : ""}</p></div>
         </header>
         ${(e.projects || []).map(projectHTML).join("")}
       </div>`).join("");
