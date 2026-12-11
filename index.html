@@ -226,6 +226,11 @@ mark{color:inherit;background-color:transparent;background-image:linear-gradient
 .kpis .kl{font-size:.82rem;line-height:1.4;margin-top:4px}
 .kpis .kb{margin-top:auto;padding-top:6px;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:380px){.kpis{grid-template-columns:1fr}}
+/* summaryLayout "k23": two results on the first row, three on the second */
+.kpis.k23{grid-template-columns:repeat(6,minmax(0,1fr))}
+.kpis.k23 li{grid-column:span 2}
+.kpis.k23 li:nth-child(-n+2){grid-column:span 3}
+@media (max-width:380px){.kpis.k23{grid-template-columns:1fr}.kpis.k23 li,.kpis.k23 li:nth-child(-n+2){grid-column:auto}}
 details.more{border-top:1px solid var(--rule-strong)}
 details.more > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 2px 4px;cursor:pointer;list-style:none;border-radius:6px}
 details.more > summary::-webkit-details-marker{display:none}
@@ -596,7 +601,7 @@ const SITE = {
   // basis: how the number was obtained (simulated, measured, estimated...). It is shown under each result.
   highlights: [
     { value: "0.102 fF", unit: "in 5.95 µs", label: "Resolution of my quad-channel CDC at 110 µW in 0.18-µm CMOS", basis: "Simulated", href: "#cdc" },
-    { value: "4 KB → 0 KB", unit: "additional sample buffering", label: "PACT reuses the NAND page register for three-pass adaptive detection after one array read per page (mean F1: 0.76).", basis: "Conceptual design comparison", href: "#pact" },
+    { value: "4 KB → 0 KB", unit: "additional sample buffering", label: "PACT aligns calibration with NAND pages, so three passes reuse the page register without a separate full-page buffer (mean F1: 0.76).", basis: "Conceptual design comparison", href: "#pact" },
     { value: "−0.15", unit: "MHz/°C", label: "Temperature coefficient of the ring-oscillator sensor on my first tape-out (180-nm CMOS)", basis: "Measured silicon", href: "#tapeout" },
     { value: "6–8 µm", unit: "focal spot", label: "Held over a ~200 µm depth of field by a 360° µOCT probe for DBS guidance", basis: "Measured", href: "#uoct" },
     { value: "7.7", unit: "frames/s", label: "Live pressure map from the connected pixels of a 10×10 flexible ion-gel array", basis: "Measured on the bench", href: "#iongel" },
@@ -826,21 +831,22 @@ const SITE = {
       title: "PACT: Programmable retrospective detection for low-power sensor nodes",
       tag: "First-author paper, submitted",
       dates: "Fall 2026 · Digital SoC Design",
-      lede: "A resource-constrained sensor node may record physical signals long before their relevance to a future task is known. PACT retains raw measurements locally and enables programmable searches for transient events without uploading complete recordings.",
-      lesson: { title: "Let memory shape the algorithm.", text: "A calibration window is both a statistical and a hardware design choice. PACT exploits this flexibility to reuse the NAND page register for multi-pass adaptive detection instead of allocating a separate full-page sample buffer." },
+      lede: "Low-power sensor nodes need to send less data without deciding in advance what to detect. I developed PACT (page-adaptive calibrated thresholding), an in-storage event detector that keeps raw measurements for later queries and returns only event records.",
+      lesson: { title: "Let memory shape the algorithm.", text: "Hardware constraints can be algorithm design variables rather than implementation limits: because window size barely changed accuracy, the calibration window could follow the NAND page." },
       bullets: [
-        "**Programmable retrospective detection.** Each query specifies a page range, 16-tap FIR coefficients and a threshold multiplier after recording.",
-        "**Page-register reuse.** After one array read, three passes estimate the local baseline and noise and then extract events, without a separate full-page sample buffer or calibration statistics from earlier pages.",
-        "**Verified FPGA SoC.** I built a RISC-V SoC on an FPGA with emulated NAND, developed its firmware and ran the board experiments; the accelerator matches the integer reference model bit for bit.",
+        "**Programmable retrospective detection.** Raw measurements remain in NAND flash for later queries specifying filters, threshold multipliers and page ranges; PACT returns only event records (0.2–⁠1.3% of the raw bytes).",
+        "**Flexible calibration window.** Retrospective access enables calibration before detection. Across seven recording types, calibration windows of 1–⁠16 KB yielded similar mean F1 (0.75–⁠0.76).",
+        "**Calibration aligned with NAND pages.** I exploited this flexibility by aligning calibration with the 4-KB page: three passes reuse the page register after one array read, without a separate full-page buffer. PACT still matches the best tested running-statistics detector's mean F1 (0.76).",
+        "**Verified FPGA SoC.** I built a RISC-V SoC on an FPGA with emulated NAND and developed its firmware, verifying bit-exact agreement with the reference model in 600+ runs.",
       ],
       tools: ["Verilog", "Vivado", "Arty A7-100T", "RISC-V firmware", "AHB-Lite", "DMA"],
       // beyond: a short closing paragraph under the tools (a direction, not a result).
       beyond: { title: "Beyond PACT.", text: "This work motivates my interest in task-aware sensory memory for resource-constrained physical agents that retain observations and selectively retrieve and process them when new tasks arise." },
       // figures: tabs; the first one is shown by default.
       figures: [
-        { label: "Architecture", diagram: "pactArch", caption: "PACT reuses the NAND page register instead of allocating a separate 4 KB SRAM sample buffer. Both implementations use one array read per page; PACT makes two additional register-output passes. This is a conceptual comparison of the same detector, with the page organization modeled." },
         { label: "Application", diagram: "pactApp", caption: "**Application concept:** a remote sensor node retains physical measurements and answers later queries for different transient events, returning candidate event positions and peaks instead of complete recordings." },
-        { label: "FPGA", diagram: "pactSoc", caption: "The RISC-V SoC I built on an Arty A7-100T FPGA (50 MHz). DMA streams each page from the page register into the detection accelerator; event records reach the host through the UART." },
+        { label: "Window study", diagram: "align", caption: "Table IV (reference model, k = 3.5), calibration windows aligned with the 4-KB pages. Calibrating before detection leaves the window size free: windows of 1–⁠16 KB all reach a mean F1 of 0.75–⁠0.76. The full page is the largest window that needs one array read and no sample buffer. *Modeled, without a sample buffer. †Estimated flash energy per 256-KB query (datasheet)." },
+        { label: "Page alignment", diagram: "pactArch", caption: "With the calibration window aligned to the 4-KB NAND page, PACT's three passes reuse the page register instead of a separate 4 KB SRAM sample buffer (4 KB → 0 KB). The cost is two extra register-output passes; both designs read the array once per page. Conceptual comparison of the same detector, with the page organization modeled." },
         {
           label: "Accuracy",
           chart: {
@@ -857,6 +863,7 @@ const SITE = {
           },
           caption: "Table III, integer reference model. Left: mean F1 with one k for all seven recording types (two with real annotated beats, five with injected pulses in recorded noise). Right: false events in the 2,048 samples after the noise doubles at a random point (400 synthetic logs); 0.14 for PACT when the change falls on a page boundary. PACT is comparable to the tested running-statistics detectors, not better, and per-signal results differ. The tuned fixed threshold bounds fixed thresholds only.",
         },
+        { label: "FPGA", diagram: "pactSoc", caption: "The RISC-V SoC I built on an Arty A7-100T FPGA (50 MHz). DMA streams each page from the page register into the detection accelerator; event records reach the host through the UART." },
         {
           label: "Data & energy",
           chart: {
@@ -878,14 +885,17 @@ const SITE = {
           },
           caption: "Table II: one 64-page (256-KB) query at k = 3.5. The node sends 0.23–1.28% of the raw bytes; that reduction comes from local event extraction, so firmware running the same method sends the same bytes. The accelerator adds a 42× processing speedup over firmware (wireless transmission latency excluded) and lowers processing energy. Energies are datasheet estimates: at least 26× below raw upload (firmware: 6.5–7×).",
         },
-        { label: "Window study", diagram: "align", caption: "Table IV (reference model, k = 3.5): supporting hardware–algorithm co-design evidence for the same detector, not a comparison with an optimized conventional detector. Aligned windows of 1–16 KB and a half-page-shifted 4 KB window all score 0.75–0.76, but a window that straddles pages must reopen them for passes 2 and 3 unless part of a page is buffered. *Modeled, without a sample buffer. †Estimated flash energy per 256-KB query (datasheet)." },
       ],
       // summary: key results kept visible under the figures: [value, what it is, how it was obtained].
       summary: [
-        ["0.76", "mean F1 across seven recording types", "Reference model"],
-        ["600+", "bit-exact verification runs", "FPGA vs. integer model"],
+        ["4 KB → 0 KB", "additional sample buffer vs. an SRAM-buffered design of the same detector", "Conceptual design comparison"],
+        ["0.76", "mean F1, matching the best tested running-statistics detector", "Reference model"],
         ["42×", "processing speedup vs. the same method in firmware", "FPGA prototype"],
+        ["0.2–1.3%", "of raw bytes sent, as event records only (k = 3.5)", "Reference model"],
+        ["≥26×", "lower estimated query energy than raw upload", "Datasheet estimate"],
       ],
+      // summaryLayout: "k23" puts the first two results on one row and the other three on the next.
+      summaryLayout: "k23",
       specs: [
         ["Platform", "RISC-V SoC, Arty A7-100T, 50 MHz"],
         ["Accelerator", "2,432 LUTs (3.8%), 36 DSPs, no block RAM"],
@@ -1310,7 +1320,7 @@ const LOGO_COPIES = {
   // Key results under a project's figures: [value, what it is, how it was obtained].
   function kpiHTML(p) {
     if (!(p.summary || []).length) return "";
-    return `<ul class="kpis" aria-label="Key results">${p.summary.map(([v, l, b]) => `<li><span class="kv">${esc(v)}</span><span class="kl">${md(l)}</span>${b ? `<span class="kb">${esc(b)}</span>` : ""}</li>`).join("")}</ul>`;
+    return `<ul class="kpis${p.summaryLayout ? " " + esc(p.summaryLayout) : ""}" aria-label="Key results">${p.summary.map(([v, l, b]) => `<li><span class="kv">${esc(v)}</span><span class="kl">${md(l)}</span>${b ? `<span class="kb">${esc(b)}</span>` : ""}</li>`).join("")}</ul>`;
   }
   function galleryHTML(g) {
     if (!g) return "";
@@ -1814,17 +1824,17 @@ const LOGO_COPIES = {
       });
       return s + `</svg>`;
     },
-    // PACT window study, Table IV of the paper: window size and placement against the 4-KB flash pages.
+    // PACT window study, Table IV of the paper: calibration windows aligned with the 4-KB flash pages.
     align(uid) {
-      const aria = "Table IV of the paper at k = 3.5, reference model. Calibration windows of 1, 2, 4 (the page), 8 and 16 KB aligned with the 4-KB flash pages, and a 4-KB window shifted by half a page, all reach a mean F1 of 0.75 to 0.76. They differ in memory access: modeled array reads per page without a sample buffer are 1, 1, 1, 3, 2 and 2.5; the buffer that brings them back to one read is 0, 0, 0, 2, 4 and 12 KB; estimated flash energy per 256-KB query is 0.69, 0.69, 0.69, 1.22, 0.95 and 1.08 mJ.";
+      const aria = "Table IV of the paper at k = 3.5, reference model. Calibration windows of 1, 2, 4 (the page), 8 and 16 KB, aligned with the 4-KB flash pages, all reach a mean F1 of 0.75 to 0.76. They differ in memory access: modeled array reads per page without a sample buffer are 1, 1, 1, 2 and 2.5; the buffer that brings them back to one read is 0, 0, 0, 4 and 12 KB; estimated flash energy per 256-KB query is 0.69, 0.69, 0.69, 0.95 and 1.08 mJ.";
       const W = 520, G0 = 128, PW = 27, top = 58, rh = 28;
       const C = { f1: 290, rd: 356, buf: 426, en: 490 };
       const rows = [["1 KB", 0, 0.25, "0.75", "1", "0", "0.69"], ["2 KB", 0, 0.5, "0.75", "1", "0", "0.69"],
-                    ["4 KB = page", 0, 1, "0.76", "1", "0", "0.69", true], ["4 KB, ½ shift", 0.5, 1, "0.76", "3", "2 KB", "1.22"],
+                    ["4 KB = page", 0, 1, "0.76", "1", "0", "0.69", true],
                     ["8 KB", 0, 2, "0.76", "2", "4 KB", "0.95"], ["16 KB", 0, 4, "0.75", "2.5", "12 KB", "1.08"]];
       const H = top + rows.length * rh + 4;
       let s = `<svg viewBox="0 0 ${W} ${H}" class="dg" role="img" aria-label="${aria}">`;
-      s += `<text x="0" y="14" class="ttl">Window size and placement change memory access, not accuracy</text>`;
+      s += `<text x="0" y="14" class="ttl">Window size changes memory access, not accuracy</text>`;
       s += `<text x="0" y="50" class="lbl">calibration window</text><text x="${G0}" y="50" class="lbl">on 4-KB pages</text>`;
       [["f1", "mean", "F1"], ["rd", "array", "reads*"], ["buf", "buffer for", "1 read"], ["en", "flash", "mJ†"]].forEach(([k, a, b]) => {
         s += `<text x="${C[k]}" y="36" text-anchor="middle" class="lbl">${a}</text><text x="${C[k]}" y="50" text-anchor="middle" class="lbl">${b}</text>`;
@@ -1836,7 +1846,6 @@ const LOGO_COPIES = {
         s += `<text x="0" y="${yc + 4}" class="${pact ? "acc" : "strong"}">${lab}</text>`;
         for (let k = 0; k < 4; k++) s += `<rect x="${G0 + k * PW}" y="${yc - 7}" width="${PW}" height="14" class="box"/>`;
         s += `<rect x="${G0 + off * PW + 1}" y="${yc - 3.5}" width="${len * PW - 2}" height="7" rx="2" class="${pact ? "f-acc" : "f-b2"}"/>`;
-        if (off) s += `<line x1="${G0 + PW}" y1="${yc - 10}" x2="${G0 + PW}" y2="${yc + 10}" class="xing"/>`;
         s += `<text x="${C.f1}" y="${yc + 4}" text-anchor="middle" class="${pact ? "acc" : "val"}">${f1}</text>`;
         s += `<text x="${C.rd}" y="${yc + 4}" text-anchor="middle" class="${pact ? "acc" : rd === "1" ? "val" : "strong"}">${rd}</text>`;
         s += `<text x="${C.buf}" y="${yc + 4}" text-anchor="middle" class="${pact ? "acc" : buf === "0" ? "val" : "strong"}">${buf}</text>`;
@@ -1845,10 +1854,10 @@ const LOGO_COPIES = {
       s += `<line x1="0" y1="${top + rows.length * rh}" x2="${W}" y2="${top + rows.length * rh}" class="grid"/>`;
       return s + `</svg>`;
     },
-    // PACT architecture: the same three-pass detector with a separate SRAM sample buffer, or reading the resident page
+    // PACT page alignment: the same three-pass detector with a separate SRAM sample buffer, or reading the resident page
     // from the NAND page register three times, one pass after another (PACT). Two drawings; CSS shows the narrow one on phones.
     pactArch(uid) {
-      const aria = "Multi-pass adaptive detection without a separate page buffer, a conceptual comparison of two implementations of the same three-pass detector. SRAM-buffered: one array read loads the NAND page register, the page is copied into a separate 4 KB SRAM sample buffer, and the three passes read that buffer. PACT: one array read loads the page register, and the three passes read the page register itself, one after another, with no copy and no extra buffer. The passes, in order: generate baseline candidates, where block sums give five candidates; calibrate baseline and noise, where the candidates' residual sums give the baseline, the noise scale and the threshold; and extract events, where a threshold comparison gives the event records. Per page: additional full-page sample buffer 4 KB and 0 KB; array reads 1 and 1; register-output passes 1 and 3.";
+      const aria = "Page-aligned calibration without a separate page buffer, a conceptual comparison of two implementations of the same three-pass detector, with the calibration window aligned to the 4 KB NAND page. SRAM-buffered: one array read loads the NAND page register, the page is copied into a separate 4 KB SRAM sample buffer, and the three passes read that buffer. PACT: one array read loads the page register, and the three passes read the page register itself, one after another, with no copy and no extra buffer. The passes, in order: generate baseline candidates, where block sums give five candidates; calibrate baseline and noise, where the candidates' residual sums give the baseline, the noise scale and the threshold; and extract events, where a threshold comparison gives the event records. Per page: additional full-page sample buffer 4 KB and 0 KB; array reads 1 and 1; register-output passes 1 and 3.";
       const mk = (p) => `<defs>${[[p + "a", "ah"], [p + "b", "f-acc"]].map(([id, cls]) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="${cls}"/></marker>`).join("")}</defs>`;
       const T = (x, y, t, cls, anchor) => `<text x="${x}" y="${y}"${anchor ? ` text-anchor="${anchor}"` : ""} class="${cls}">${t}</text>`;
       const box = (x, y, w, h, l1, l2, cls, c1, c2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="${cls || "box"}"/>` +
@@ -1863,7 +1872,7 @@ const LOGO_COPIES = {
       // Wide: both implementations feed one shared detector; its three passes are listed in order below.
       let p = "paw-" + uid, a = p + "a", b = p + "b";
       let w = `<svg viewBox="0 0 520 250" class="dg pa-w" role="img" aria-label="${aria}">${mk(p)}`;
-      w += T(0, 15, "Multi-pass adaptive detection without a separate page buffer", "ttl");
+      w += T(0, 15, "Page-aligned calibration without a separate page buffer", "ttl");
       w += T(0, 40, "SRAM-buffered", "lbl em");
       w += box(0, 48, 50, 36, "NAND", "array") + ar(50, 66, 98, 66, "wire", a) + T(74, 60, "1 read", "lbl", "middle");
       w += box(100, 48, 100, 36, "page", "register") + ar(200, 66, 236, 66, "wire", a) + T(218, 60, "copy", "lbl", "middle");
@@ -1884,7 +1893,7 @@ const LOGO_COPIES = {
       // Narrow: the same content stacked for phones.
       p = "pan-" + uid; a = p + "a"; b = p + "b";
       let n = `<svg viewBox="0 0 340 358" class="dg pa-n" role="img" aria-label="${aria}">${mk(p)}`;
-      n += T(0, 15, "Multi-pass adaptive detection", "ttl") + T(0, 33, "without a separate page buffer", "ttl");
+      n += T(0, 15, "Page-aligned calibration", "ttl") + T(0, 33, "without a separate page buffer", "ttl");
       n += T(0, 58, "SRAM-buffered", "lbl em");
       n += box(0, 66, 46, 36, "NAND", "array") + ar(46, 84, 62, 84, "wire", a);
       n += box(64, 66, 60, 36, "page", "register") + ar(124, 84, 136, 84, "wire", a);
