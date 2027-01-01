@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI SoC on FPGA · David Jeehwan Lee</title>
+<meta name="description" content="A RISC-V AI SoC prototype was held back by memory bandwidth. I brought its ASIC memory controller and peripherals up on an FPGA and verified them on hardware.">
+<link rel="canonical" href="https://davidjlee1214.github.io/project/soc.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI SoC on FPGA · David Jeehwan Lee">
+<meta property="og:description" content="A RISC-V AI SoC prototype was held back by memory bandwidth. I brought its ASIC memory controller and peripherals up on an FPGA and verified them on hardware.">
+<meta property="og:url" content="https://davidjlee1214.github.io/project/soc.html">
+<meta property="og:image" content="https://davidjlee1214.github.io/images/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="page-inner">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+<a class="side-name" href="../index.html">David Jeehwan Lee</a>
+
+<nav class="side-nav top-nav" aria-label="Main"><a href="../index.html">About</a><a href="../index.html#publications">Publications</a><a href="../projects.html" aria-current="page">Projects</a><a href="../cv.html">CV</a></nav>
+<div class="side-foot"><div class="social"><a href="mailto:davidjlee@kaist.ac.kr" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.linkedin.com/in/david-jeehwan-lee-3a7983382" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davidjlee1214" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div><p class="copy">© <span data-year>2027</span> David Jeehwan Lee</p></div>
+</header>
+<main id="main" class="main">
+<a class="back" href="../projects.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All projects</a>
+<header class="proj-head">
+<p class="eyebrow">Research internship · KAIST AI-PIM Center</p>
+<h1>FPGA prototyping and peripheral verification for an AI SoC</h1>
+<dl class="meta"><div><dt>Where</dt><dd><a href="https://ai-pim.org/">AI-PIM Semiconductor Design Research Center</a>, KAIST</dd></div><div><dt>My role</dt><dd>FPGA porting and peripheral verification</dd></div><div><dt>When</dt><dd>Oct.–Dec. 2025</dd></div></dl>
+</header>
+<article class="prose">
+<p>A RISC-V AI SoC prototype was held back by memory bandwidth. I brought its ASIC memory controller and peripherals up on an FPGA and verified them on hardware.</p>
+<figure class="fig frame"><a href="../images/diagrams/soc-overview.svg" target="_blank" rel="noopener" aria-label="AI SoC block diagram: RISC-V core, DMA and HyperRAM controller on an AXI4 bus, an AXI-to-APB bridge, and SPI microSD, PLIC/CLINT, clock and reset, and system control on APB (opens the full-size image)"><img src="../images/diagrams/soc-overview.svg" alt="AI SoC block diagram: RISC-V core, DMA and HyperRAM controller on an AXI4 bus, an AXI-to-APB bridge, and SPI microSD, PLIC/CLINT, clock and reset, and system control on APB" width="520" height="236" decoding="async"></a><figcaption><span class="kind">Overview</span>Blocks outlined in color are the ones I ported, integrated or verified.</figcaption></figure>
+<h2>What I did</h2>
+<ul><li><strong>Ported a HyperRAM controller from ASIC to FPGA.</strong> Moved an ASIC-targeted HyperRAM controller IP to an Artix-7 FPGA (Synplify, Vivado), resolving AXI4-to-HyperBus clock-domain crossings and tri-state I/O constraints, and validated transactions on hardware with ILA.</li><li><strong>Integrated and verified the peripherals.</strong> Integrated peripheral subsystems (clock and reset manager, AXI-to-APB bridges) into the SoC and verified SPI microSD bring-up, DMA memory transfers and PLIC/CLINT interrupt routing with bare-metal C tests.</li></ul>
+<h2>Block diagrams I drew from the RTL</h2>
+<div class="row"><figure class="fig frame" style="--r:1.732"><a href="../images/soc-hyperram-ctrl.PNG" target="_blank" rel="noopener" aria-label="Block diagram of the rpc2_ctrl HyperRAM controller (opens the full-size image)"><img src="../images/soc-hyperram-ctrl.PNG" alt="Block diagram of the rpc2_ctrl HyperRAM controller" width="2167" height="1251" loading="lazy" decoding="async"></a><figcaption><span class="kind">HyperRAM controller</span>The controller IP I ported: AXI memory and register channels, their clock-domain crossings, and the HyperBus interface.</figcaption></figure><figure class="fig frame" style="--r:1.658"><a href="../images/soc-digitaltop.PNG" target="_blank" rel="noopener" aria-label="Block diagram of the alpriscv DigitalTop and subsystem (opens the full-size image)"><img src="../images/soc-digitaltop.PNG" alt="Block diagram of the alpriscv DigitalTop and subsystem" width="2013" height="1214" loading="lazy" decoding="async"></a><figcaption><span class="kind">SoC top</span>SoC top level: CLINT, PLIC and MMIO, and the subsystem with HyperRAM, NoC control, CDMA and the clock and reset manager.</figcaption></figure></div>
+<div class="row"><figure class="fig frame" style="--r:1.974"><a href="../images/soc-cdma.PNG" target="_blank" rel="noopener" aria-label="Block diagram of the CDMA engine with descriptor and AXI state machines (opens the full-size image)"><img src="../images/soc-cdma.PNG" alt="Block diagram of the CDMA engine with descriptor and AXI state machines" width="2158" height="1093" loading="lazy" decoding="async"></a><figcaption><span class="kind">CDMA</span>DMA engine: descriptor handshake, read and write state machines, and its interrupt path to the PLIC.</figcaption></figure><figure class="fig frame" style="--r:1.711"><a href="../images/soc-interrupts.PNG" target="_blank" rel="noopener" aria-label="Block diagram of peripheral interrupts, interrupt crossbar, PLIC, CLINT and CPU core (opens the full-size image)"><img src="../images/soc-interrupts.PNG" alt="Block diagram of peripheral interrupts, interrupt crossbar, PLIC, CLINT and CPU core" width="1646" height="962" loading="lazy" decoding="async"></a><figcaption><span class="kind">Interrupts</span>Interrupt routing I verified: peripherals → crossbar → PLIC → CPU trap handler, plus CLINT timer and software interrupts.</figcaption></figure></div>
+<h2>At a glance</h2>
+<table class="specs"><tbody><tr><th scope="row">FPGA</th><td>Xilinx Artix-7</td></tr><tr><th scope="row">Memory</th><td>HyperRAM, ported ASIC controller</td></tr><tr><th scope="row">Buses</th><td>AXI4, APB, HyperBus</td></tr><tr><th scope="row">Verified</th><td>SPI microSD, DMA, PLIC/CLINT</td></tr></tbody></table>
+<h2>What I learned</h2>
+<blockquote class="lesson"><p><strong>Data movement can bottleneck computation.</strong> The SoC was limited by how fast data reached the core, not by the core itself: memory bandwidth and clock-domain crossings set the real limits.</p></blockquote>
+</article>
+<p class="tools"><b>Tools</b>Verilog · Vivado + ILA · Synplify · RISC-V · Bare-metal C</p>
+
+<nav class="pager" aria-label="More projects"><a class="prev" href="iongel.html"><span>Previous</span><b>Ion-gel sensor array readout</b></a><a class="next" href="co2.html"><span>Next</span><b>CO₂ breath detection</b></a></nav>
+<footer class="mfoot"><div class="social"><a href="mailto:davidjlee@kaist.ac.kr" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.linkedin.com/in/david-jeehwan-lee-3a7983382" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davidjlee1214" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div><p class="copy">© <span data-year>2027</span> David Jeehwan Lee</p></footer>
+</main>
+</div>
+<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>

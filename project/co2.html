@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CO₂ breath detection · David Jeehwan Lee</title>
+<meta name="description" content="Can a small model detect breaths in the sparse 2 Hz stream of a self-powered CO₂ sensor node, and where should it run? This project gave me the observation behind my research direction: inference was the cheap part.">
+<link rel="canonical" href="https://davidjlee1214.github.io/project/co2.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CO₂ breath detection · David Jeehwan Lee">
+<meta property="og:description" content="Can a small model detect breaths in the sparse 2 Hz stream of a self-powered CO₂ sensor node, and where should it run? This project gave me the observation behind my research direction: inference was the cheap part.">
+<meta property="og:url" content="https://davidjlee1214.github.io/project/co2.html">
+<meta property="og:image" content="https://davidjlee1214.github.io/images/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="page-inner">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+<a class="side-name" href="../index.html">David Jeehwan Lee</a>
+
+<nav class="side-nav top-nav" aria-label="Main"><a href="../index.html">About</a><a href="../index.html#publications">Publications</a><a href="../projects.html" aria-current="page">Projects</a><a href="../cv.html">CV</a></nav>
+<div class="side-foot"><div class="social"><a href="mailto:davidjlee@kaist.ac.kr" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.linkedin.com/in/david-jeehwan-lee-3a7983382" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davidjlee1214" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div><p class="copy">© <span data-year>2027</span> David Jeehwan Lee</p></div>
+</header>
+<main id="main" class="main">
+<a class="back" href="../projects.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All projects</a>
+<header class="proj-head">
+<p class="eyebrow">Deep learning · Summer 2025</p>
+<h1>LSTM breath detection for a self-powered CO₂ sensor node</h1>
+<dl class="meta"><div><dt>Where</dt><dd>Summer internship with the group that built the node</dd></div><div><dt>My role</dt><dd>Data pipeline, models and evaluation</dd></div><div><dt>When</dt><dd>Summer 2025</dd></div></dl>
+</header>
+<article class="prose">
+<p>Can a small model detect breaths in the sparse 2 Hz stream of a self-powered CO₂ sensor node, and where should it run? This project gave me the observation behind my research direction: inference was the cheap part.</p>
+<figure class="fig frame narrow"><a href="../images/co2-detection.png" target="_blank" rel="noopener" aria-label="Grouped bar chart of the share of exhales detected by breath strength for the LSTM, an adaptive-baseline detector and a fixed threshold (opens the full-size image)"><img src="../images/co2-detection.png" alt="Grouped bar chart of the share of exhales detected by breath strength for the LSTM, an adaptive-baseline detector and a fixed threshold" width="2370" height="1094" decoding="async"></a><figcaption><span class="kind">Result</span>Share of held-out walk-by exhales detected, by breath strength. Each detector’s threshold was set on validation data for at most 2 false alarms per hour. The LSTM gains on weak breaths: 92% against 68% at 120–250 ppm.</figcaption></figure>
+<h2>What I did</h2>
+<ul><li><strong>Built the data pipeline.</strong> Ported a lab NDIR capnography chain (lock-in, temperature-compensated Beer–Lambert, end-tidal detection) from MATLAB to Python and built a simulator that turns 279 recorded exhalations into the node’s 2 Hz CO₂ stream.</li><li><strong>Beat rule-based detectors where it matters.</strong> A 5,025-parameter LSTM caught 87% of held-out walk-by exhales at 0.8 false alarms per hour, against 78% at 2.2 per hour for the best rule-based detector and 52% for the planned fixed threshold. The gain is on weak 120–250 ppm breaths (92% vs. 68%).</li><li><strong>Found that inference is the cheap part.</strong> The model held F1 at 0.87 in an unseen 2,000 ppm room. It runs on the phone that already receives every reading; moving it onto the node would add only an estimated 0.15–0.54% to the node’s 35 mW awake power. Sensing and the radio set the node’s energy budget.</li></ul>
+<div class="row"><figure class="fig frame" style="--r:1.362"><a href="../images/co2-node-block.jpg" target="_blank" rel="noopener" aria-label="Block diagram of the TENG-powered CO2 sensor node (opens the full-size image)"><img src="../images/co2-node-block.jpg" alt="Block diagram of the TENG-powered CO2 sensor node" width="824" height="605" loading="lazy" decoding="async"></a><figcaption><span class="kind">Target node</span>The self-powered node: a TENG powers the CO₂ sensor and BLE SoC through a power-management stage.<span class="credit">From D. M. Tiruneh, G. Jang et al., <a href="https://doi.org/10.1016/j.nanoen.2025.110872"><em>Nano Energy</em>, 2025</a>.</span></figcaption></figure><figure class="fig frame" style="--r:0.912"><a href="../images/co2-node-hw.jpg" target="_blank" rel="noopener" aria-label="Exploded render of the CO2 sensor on the PMIC and BLE board (opens the full-size image)"><img src="../images/co2-node-hw.jpg" alt="Exploded render of the CO2 sensor on the PMIC and BLE board" width="528" height="579" loading="lazy" decoding="async"></a><figcaption><span class="kind">Node hardware</span>CO₂ sensor stacked on the PMIC + BLE board.<span class="credit">Same source.</span></figcaption></figure></div>
+<div class="row"><figure class="fig frame" style="--r:1.424"><a href="../images/co2-pipeline.png" target="_blank" rel="noopener" aria-label="Pipeline: real breaths, node simulator, 10 second window, LSTM (opens the full-size image)"><img src="../images/co2-pipeline.png" alt="Pipeline: real breaths, node simulator, 10 second window, LSTM" width="1008" height="708" loading="lazy" decoding="async"></a><figcaption><span class="kind">My pipeline</span>Recorded breaths → node simulator → 10 s windows → a 5,025-parameter LSTM.</figcaption></figure><figure class="fig frame" style="--r:1.945"><a href="../images/co2-stream.png" target="_blank" rel="noopener" aria-label="Node CO2 trace, LSTM probability, and detections of three detectors over a held-out stream (opens the full-size image)"><img src="../images/co2-stream.png" alt="Node CO2 trace, LSTM probability, and detections of three detectors over a held-out stream" width="1307" height="672" loading="lazy" decoding="async"></a><figcaption><span class="kind">Stream</span>A held-out ~7-minute stream: node CO₂ (shaded where breath reached the sensor), LSTM output, and detections. Both rule-based detectors false-alarm (red) at the ventilation step; the LSTM does not.</figcaption></figure></div>
+<h2>Results</h2>
+<table class="specs"><tbody><tr><th scope="row">Input</th><td>2 Hz CO₂, 10 s windows</td></tr><tr><th scope="row">Model</th><td>LSTM 32 → Dense 16 → 1, 5,025 parameters</td></tr><tr><th scope="row">Walk-by recall</th><td>87% at 0.8 false alarms/h</td></tr><tr><th scope="row">Best rule-based</th><td>78% at 2.2 false alarms/h</td></tr><tr><th scope="row">Unseen 2,000 ppm room</th><td>F1 0.87</td></tr><tr><th scope="row">Where it runs</th><td>On the phone; on-node cost estimated at 0.15–0.54% of awake power</td></tr></tbody></table><p class="note">Node streams simulated from 279 recorded exhalations. The on-node cost is an estimate, not a measurement.</p>
+<h2>What I learned</h2>
+<blockquote class="lesson"><p><strong>Optimizing inference alone is not enough.</strong> The LSTM caught more weak breaths, but inference would have been a fraction of a percent of the node’s awake power. Sensing and the radio set the budget, which started my move upstream along the signal chain.</p></blockquote>
+</article>
+<p class="tools"><b>Tools</b>Python · Keras · NumPy · MATLAB</p>
+
+<nav class="pager" aria-label="More projects"><a class="prev" href="soc.html"><span>Previous</span><b>AI SoC on FPGA</b></a><a class="next" href="tinyml.html"><span>Next</span><b>TinyML wake word</b></a></nav>
+<footer class="mfoot"><div class="social"><a href="mailto:davidjlee@kaist.ac.kr" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.linkedin.com/in/david-jeehwan-lee-3a7983382" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davidjlee1214" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div><p class="copy">© <span data-year>2027</span> David Jeehwan Lee</p></footer>
+</main>
+</div>
+<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>
