@@ -193,6 +193,8 @@ b, strong { font-weight: 600; color: var(--ink); }
   padding: 6px 8px 5px;
 }
 .aside-line { color: var(--muted); font-size: 15px; }
+.bio .chip { font-weight: 600; color: var(--accent); }
+.nb { white-space: nowrap; }
 
 /* News: one bar that opens into the full list */
 .news { margin-top: 34px; background: var(--soft); border-radius: 10px; }
@@ -424,3 +426,26 @@ b, strong { font-weight: 600; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* The sampled portrait: the photo stays continuous left of the seam and is read by an adaptive grid right of it */
+@property --seam { syntax: '<percentage>'; inherits: true; initial-value: 63%; }
+.side-photo.ad { position: relative; overflow: hidden; margin: 22px 0 0; --seam: 63%; transition: --seam .6s cubic-bezier(.2,.7,.2,1); }
+.side-photo.ad.tracking { transition-duration: .12s; }
+.ad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ad .ad-d { clip-path: inset(0 0 0 var(--seam)); }
+.ad-seam { position: absolute; top: 0; bottom: 0; left: var(--seam); width: 1px; margin-left: -.5px; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .side-photo.ad { transition: none; } }
+/* The signal line under the headline: a pulse rises smoothly and falls as held samples */
+.signal { display: block; width: 100%; height: 20px; margin: -10px 0 28px; overflow: visible; }
+.signal path { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sig-a { stroke: #a9afb7; }
+.sig-d, .sig-seam { stroke: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .signal { clip-path: inset(0 100% 0 0); animation: sig-wipe 1.5s .25s forwards; }
+}
+@keyframes sig-wipe {
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(.35,.45,.3,1); }
+  58% { clip-path: inset(0 37% 0 0); animation-timing-function: steps(12, end); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@media (max-width: 860px) { .signal { height: 18px; margin: -6px 0 20px; } }
