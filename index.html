@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg?v=dl" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2027-01-01d">
+<link rel="stylesheet" href="assets/site.css?v=2027-01-01e">
 <script>(function(){var h=location.hash.slice(1),p=" cdc iongel uoct soc pact tapeout co2 tinyml ";if(h&&p.indexOf(" "+h+" ")>=0)location.replace("project/"+h+".html");else if(h==="projects")location.replace("projects.html");else if(/^(vision|thread|highlights)$/.test(h))location.replace("#research");})();</script>
 </head>
 <body class="page-about">
@@ -22,13 +22,13 @@
 <div class="shell">
 <header class="side">
 <a class="side-name" href="index.html">David Jeehwan Lee</a>
-<figure class="side-photo reveal"><img class="rv-photo" src="images/headshot.jpg" alt="Portrait of David Jeehwan Lee" width="666" height="1000" decoding="async"><img class="rv-die" src="images/headshot-die.webp" alt="" width="756" height="1134" decoding="async" style="display:none"><img class="rv-bits" src="images/headshot-bits.webp" alt="" width="756" height="1134" decoding="async" style="display:none"><span class="rv-line" role="slider" tabindex="0" aria-label="Drag to uncover the photo" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88"><span class="rv-knob"></span></span></figure>
+<figure class="side-photo ad"><img src="images/headshot.jpg" alt="Portrait of David Jeehwan Lee" width="666" height="1000" decoding="async"><img class="ad-d" style="display:none" src="images/headshot-sampled.png" alt="" width="784" height="1177" decoding="async"><span class="ad-seam" aria-hidden="true"></span></figure>
 <nav class="side-nav top-nav" aria-label="Main"><a href="index.html" aria-current="page">About</a><a href="index.html#publications">Publications</a><a href="projects.html">Projects</a><a href="cv.html">CV</a></nav>
 <div class="side-foot"><div class="social"><a href="mailto:davidjlee@kaist.ac.kr" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.linkedin.com/in/david-jeehwan-lee-3a7983382" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davidjlee1214" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div><p class="copy">© <span data-year>2027</span> David Jeehwan Lee</p></div>
 </header>
 <main id="main" class="main">
 <section class="intro" aria-labelledby="hi">
-<figure class="intro-photo reveal"><img class="rv-photo" src="images/headshot.jpg" alt="" width="666" height="1000" decoding="async"><img class="rv-die" src="images/headshot-die.webp" alt="" width="756" height="1134" decoding="async" style="display:none"><img class="rv-bits" src="images/headshot-bits.webp" alt="" width="756" height="1134" decoding="async" style="display:none"><span class="rv-line" role="slider" tabindex="0" aria-label="Drag to uncover the photo" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88"><span class="rv-knob"></span></span></figure>
+<img class="intro-photo" src="images/headshot-ad.jpg" alt="" width="784" height="1177" decoding="async">
 <h1 id="hi">Hi, I’m David Jeehwan Lee. <span>I&nbsp;design circuits and systems that connect real-world signals to <span class="nb">on-chip</span> intelligence.</span></h1>
 <div class="bio">
 <p>I’m a senior in Electrical Engineering at <a href="https://ee.kaist.ac.kr/en/"><span class="nb"><img class="logo" src="images/logos/mark-kaist.png" alt="" width="39" height="11" style="height:11px">KAIST</span></a>, graduating early in February 2027 and applying to PhD programs for Fall 2027. I work at interfaces, on chip and off.</p>
@@ -80,15 +80,8 @@
 </main>
 </div>
 <script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
-<script>(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.reveal').forEach(function(f){var line=f.querySelector('.rv-line'),die=f.querySelector('.rv-die'),v=88,drag=false;
-function set(p){v=Math.max(0,Math.min(100,p));f.style.setProperty('--cut',v.toFixed(2)+'%');line.setAttribute('aria-valuenow',Math.round(v));}
-function at(e){var r=f.getBoundingClientRect();set((e.clientY-r.top)/r.height*100);}
-f.addEventListener('pointerdown',function(e){if(e.button>0)return;if(e.pointerType==='touch'&&!line.contains(e.target))return;drag=true;f.classList.remove('intro');f.classList.add('dragging');try{f.setPointerCapture(e.pointerId);}catch(_){}at(e);e.preventDefault();});
-f.addEventListener('pointermove',function(e){if(drag)at(e);});
-function end(){drag=false;f.classList.remove('dragging');}
-f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);f.addEventListener('lostpointercapture',end);
-line.addEventListener('keydown',function(e){var s={ArrowUp:-4,ArrowDown:4,PageUp:-20,PageDown:20}[e.key];if(s){set(v+s);e.preventDefault();}else if(e.key==='Home'){set(0);e.preventDefault();}else if(e.key==='End'){set(100);e.preventDefault();}});
-if(!still){var go=function(){set(100);requestAnimationFrame(function(){requestAnimationFrame(function(){f.classList.add('intro');set(88);});});};if(die.complete)go();else die.addEventListener('load',go,{once:true});}});})();</script>
+<script>(function(){var f=document.querySelector('.ad');if(!f||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),p=Math.min(97,Math.max(3,(e.clientX-r.left)/r.width*100));f.classList.add('tracking');f.style.setProperty('--seam',p.toFixed(1)+'%');});
+f.addEventListener('pointerleave',function(){f.classList.remove('tracking');f.style.removeProperty('--seam');});})();</script>
 </body>
 </html>
