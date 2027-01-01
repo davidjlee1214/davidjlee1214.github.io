@@ -1,59 +1,49 @@
 # David Jeehwan Lee: personal site
 
-One page, no build step. Files:
+A static site for GitHub Pages: plain HTML pages and one stylesheet, no build step.
 
-| File | What it is |
+| Page | File |
 | --- | --- |
-| `index.html` | The whole site. Edit the `SITE` block to change text. |
-| `images/headshot.jpg` | Your photo (keep the name, or change `photo` in `SITE`). |
-| `cv.pdf` | The CV visitors can open. |
-| `cv-1.png`, `cv-2.png` | Images of each CV page, shown in the in-page viewer. |
-| `images/cdc-*.png` | The CDC figures in the IMPACT section (Concept, Architecture, Timing tabs). |
-| `images/iongel-*`, `uoct-*`, `soc-*`, `co2-*`, `tinyml-*` | Gallery photos, diagrams, CAD, simulations and plots under each project. |
-| `images/about.jpg` | The photo in About me (change `about.photo` in `SITE`, or delete that line to remove it). |
+| About: bio, news, research figure, publications | `index.html` |
+| Projects | `projects.html` |
+| One page per project | `project/cdc.html`, `pact`, `uoct`, `tapeout`, `iongel`, `soc`, `co2`, `tinyml` |
+| CV (page images and PDF) | `cv.html` |
+| Not found | `404.html` |
 
-## Edit
-1. Open `index.html` in a text editor (VS Code, or the pencil icon on GitHub).
-2. Search for `EDIT YOUR SITE HERE`. Everything visitors read is in the `SITE` object below it.
-3. Change text inside the quotes. Formatting: `**bold**`, `*italic*`, `==highlight==`, `[text](https://...)`.
-4. Add an item by copying one `{ ... }` block and keeping the commas between blocks.
-5. Hide a section: set it to `false` under `sections`.
-6. Sections alternate between the page color and a tinted band automatically, and the top menu highlights the section you are reading.
-7. Colors and fonts: the `:root` tokens at the top of `<style>` (light) and the two dark blocks right after.
+Shared files: `assets/site.css` (all styles), `assets/fonts/` (Inter Tight), `assets/favicon.svg`.
+`.nojekyll` tells GitHub Pages to serve the files as they are, without a Jekyll build.
 
-## Figures
-- One image: `figure: { src: "images/file.png", caption: "..." }` (click to enlarge).
-- Several images as tabs: `figures: [ { label: "Tab name", src: "...", alt: "...", caption: "..." }, ... ]`.
-  A tab can also hold a chart (`chart: {...}`), as in the CO₂ project.
-- `wide: true` on a project puts its figures under the text at full width.
+## Images
+- `images/*.png|jpg|PNG`: the original figures and photos, unchanged.
+- `images/research-map.svg`: the research foundation and vision figure. The About page shows the same
+  figure inline, with each project linked; the file is what "Open full size" opens.
+- `images/diagrams/*.svg`: the PACT, ion-gel, µOCT and SoC diagrams as standalone SVG files.
+- `images/thumbs/`: the pictures on the Projects cards (`card-*.webp`) and in the publication list (`pub-*.webp`),
+  taken from the Research Foundation slide at full resolution. To change one, replace the file and keep its name.
+- `images/web/`: web-sized copies of multi-megabyte photos. Pages show these and link to the originals.
+- `images/logos/mark-*.png`: the small logo marks in the bio.
+- `images/co2-detection.png`, `images/tinyml-trigger-tuning.png`: result charts for the CO₂ and wake-word pages.
 
-## Galleries ("From the bench")
-Each project can have a `gallery` shown under it at full width:
+GitHub Pages file names are case-sensitive: `images/soc-cdma.PNG` and `images/soc-cdma.png` are different files.
 
-```js
-gallery: {
-  title: "From the bench",      // optional heading
-  maxHeight: 300,               // optional: tallest a row may grow, in px
-  rows: [
-    [ { src: "images/a.jpg", kind: "Prototype", caption: "...", credit: "...", alt: "..." },
-      { src: "images/b.png", kind: "Measured",  caption: "..." } ],
-    [ { src: "images/c.jpg", kind: "CAD", caption: "..." } ],
-  ],
-},
-```
+## Editing
+- Edit text directly in the HTML. Every page starts with the same left column (name, menu, links);
+  if you change it, change it in each file.
+- News: in `index.html`, inside `<details class="news">`. The newest item is in `<summary>`, the rest in the list.
+  When you add one, move the previous newest item into the list.
+- Publications: the `<ol class="pubs">` list in `index.html`.
+- A new project: copy a file in `project/`, replace its text and figures, add a card to `projects.html`
+  (copy one `<a class="card">` block), and update the Previous / Next links at the bottom of its neighbors.
+- The research figure exists twice: inline in `index.html` and as `images/research-map.svg`. Change both.
+- CV: replace `cv.pdf`, `cv-1.PNG` and `cv-2.PNG`, keeping the names (uppercase `.PNG`).
 
-- Images in one row share a height and fill the width, so put 2–3 images per row.
-- `kind` is the small blue label before the caption. `credit` shows in italics (use it for figures you did not make).
-- `ratio` (width / height) is optional. The page measures each image as it loads.
-- On phones, images pair up two per line; wide images take a full line.
-- Every image opens larger when clicked, with its caption.
+## Old links
+Links into the old one-page site, such as `/#pact` or `/#cdc`, are sent to the matching project page by a
+short script at the top of `index.html`.
 
-## Preview
-Double-click `index.html` to open it in a browser. Refresh after each save.
+## Not used by the new pages
+Safe to delete if you want a smaller repository: `images/about.JPG` (4.6 MB), `images/tinyml-mae.png`,
+and the full-size logos in `images/logos/` (`kaist-ee.png`, `impact-lab.png`, `ioel.png`, `kaist-aipim.png`,
+`nnfc.png`, `mgh-hms.png` at 4.7 MB). The `mark-*.png` files are the ones in use.
 
-## Publish on GitHub Pages
-1. Create a free GitHub account.
-2. New repository named exactly `<your-username>.github.io`, set to Public.
-3. Add file > Upload files: drag in everything in this folder (keep the `images` folder). Commit.
-4. Settings > Pages: confirm it deploys from the `main` branch, root folder.
-5. After a minute or two the site is live at `https://<your-username>.github.io`.
+Fonts and icons: see `assets/CREDITS.md`.

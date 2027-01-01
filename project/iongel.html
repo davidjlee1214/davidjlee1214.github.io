@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ion-gel sensor array readout · David Jeehwan Lee</title>
+<meta name="description" content="A 10×10 flexible ion-gel pressure-sensor array from KAIST&#x27;s IOEL was measured pixel by pixel with an LCR meter. I built the readout that scans it automatically, and found why its first readings were too small.">
+<link rel="canonical" href="https://davidjlee1214.github.io/project/iongel.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ion-gel sensor array readout · David Jeehwan Lee">
+<meta property="og:description" content="A 10×10 flexible ion-gel pressure-sensor array from KAIST&#x27;s IOEL was measured pixel by pixel with an LCR meter. I built the readout that scans it automatically, and found why its first readings were too small.">
+<meta property="og:url" content="https://davidjlee1214.github.io/project/iongel.html">
+<meta property="og:image" content="https://davidjlee1214.github.io/images/headshot.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="page-inner">
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<header class="side">
+<a class="side-name" href="../index.html">David Jeehwan Lee</a>
+
+<nav class="side-nav top-nav" aria-label="Main"><a href="../index.html">About</a><a href="../index.html#publications">Publications</a><a href="../projects.html" aria-current="page">Projects</a><a href="../cv.html">CV</a></nav>
+<div class="side-foot"><div class="social"><a href="mailto:davidjlee@kaist.ac.kr" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.linkedin.com/in/david-jeehwan-lee-3a7983382" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davidjlee1214" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div><p class="copy">© <span data-year>2027</span> David Jeehwan Lee</p></div>
+</header>
+<main id="main" class="main">
+<a class="back" href="../projects.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All projects</a>
+<header class="proj-head">
+<p class="eyebrow">Collaboration with IOEL · IMPACT Lab, KAIST</p>
+<h1>Flexible ion-gel pressure-sensor array readout</h1>
+<dl class="meta"><div><dt>Where</dt><dd><a href="https://impact.kaist.ac.kr/">IMPACT Lab</a>, with <a href="https://ioel.kaist.ac.kr/">IOEL</a>, KAIST</dd></div><div><dt>My role</dt><dd>Readout hardware, firmware and host software</dd></div><div><dt>When</dt><dd>2026</dd></div></dl>
+</header>
+<article class="prose">
+<p>A 10×10 flexible ion-gel pressure-sensor array from KAIST’s IOEL was measured pixel by pixel with an LCR meter. I built the readout that scans it automatically, and found why its first readings were too small.</p>
+<figure class="fig frame narrow"><a href="../images/diagrams/iongel-readout.svg" target="_blank" rel="noopener" aria-label="Readout chain: the ion-gel array rows and columns go through two 16:1 analog MUXes to a PCap04 CDC, controlled by an Arduino Mega over I2C, with a Python host showing a live map (opens the full-size image)"><img src="../images/diagrams/iongel-readout.svg" alt="Readout chain: the ion-gel array rows and columns go through two 16:1 analog MUXes to a PCap04 CDC, controlled by an Arduino Mega over I2C, with a Python host showing a live map" width="560" height="262" decoding="async"></a><figcaption><span class="kind">Readout chain</span>Two 16:1 analog MUXes connect one row–column crossing at a time to the PCap04 CDC; the Arduino Mega selects the pixel and reads the CDC over level-shifted I²C, and a Python host draws the live map.</figcaption></figure>
+<h2>What I did</h2>
+<ul><li><strong>Automated array readout.</strong> Two 16:1 analog MUXes route each row–column crossing to a PCap04 capacitance-to-digital converter, controlled by an Arduino over I²C, with a Python host for calibration, logging and live display.</li><li><strong>Traced the missing signal to the sensor’s physics.</strong> LCR sweeps showed MΩ-level series resistance: the pressure response appears at 100 Hz–1 kHz and vanishes by 1 MHz, while the PCap04 times a µs-scale discharge. Slowing the discharge (10 kΩ → 180 kΩ) raised the pressure response from ~5 pF to ~11 pF.</li><li><strong>Live pressure map.</strong> Calibrated out MUX and wiring parasitics (~8 pF per row line), fit the gain against 56 pF reference capacitors, and displayed a real-time ΔC map at 7.7 frames/s by scanning only the connected pixels.</li></ul>
+<figure class="fig frame"><a href="../images/iongel-wiring.png" target="_blank" rel="noopener" aria-label="Wiring diagram: the Arduino Mega drives the select lines of a row MUX and a column MUX and talks to a PCap04 CDC board over I2C through a level shifter (opens the full-size image)"><img src="../images/iongel-wiring.png" alt="Wiring diagram: the Arduino Mega drives the select lines of a row MUX and a column MUX and talks to a PCap04 CDC board over I2C through a level shifter" width="2000" height="1529" loading="lazy" decoding="async"></a><figcaption><span class="kind">Wiring</span>Wiring of the readout. The Arduino Mega selects a row (MUX1, driven from the PCap04’s PC1 excitation) and a column (MUX2, return to ground), and reads the PCap04 on a CDC click board over I²C through a 5 V to 3.3 V level shifter.</figcaption></figure>
+<div class="row"><figure class="fig" style="--r:0.747"><a href="../images/iongel-concept.png" target="_blank" rel="noopener" aria-label="Robot hand covered with sensor pads, zooming into the layered ion-gel sensor structure (opens the full-size image)"><img src="../images/web/iongel-concept.webp" alt="Robot hand covered with sensor pads, zooming into the layered ion-gel sensor structure" width="1200" height="1607" loading="lazy" decoding="async"></a><figcaption><span class="kind">Concept</span>Target use: pressure-sensing skin for a robot hand, made of layered ion-gel pixels.</figcaption></figure><figure class="fig" style="--r:1.000"><a href="../images/iongel-sensor.png" target="_blank" rel="noopener" aria-label="Flexible transparent ion-gel sensor array with gold traces (opens the full-size image)"><img src="../images/web/iongel-sensor.webp" alt="Flexible transparent ion-gel sensor array with gold traces" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption><span class="kind">Device</span>The flexible ion-gel array and its ribbon traces.<span class="credit">Sensor fabricated by IOEL, KAIST.</span></figcaption></figure><figure class="fig" style="--r:1.000"><a href="../images/iongel-setup.png" target="_blank" rel="noopener" aria-label="Arduino and breadboards wired to the sensor array (opens the full-size image)"><img src="../images/web/iongel-setup.webp" alt="Arduino and breadboards wired to the sensor array" width="1400" height="1400" loading="lazy" decoding="async"></a><figcaption><span class="kind">My readout</span>The readout bench I built: Arduino, analog MUXes and the PCap04 CDC, wired to the array.</figcaption></figure></div>
+<figure class="fig frame"><a href="../images/iongel-transfer.png" target="_blank" rel="noopener" aria-label="Left: capacitance change versus pressure for each pixel and the array mean with error bars. Right: 3 by 3 map of capacitance change per pixel at 1000 kPa (opens the full-size image)"><img src="../images/iongel-transfer.png" alt="Left: capacitance change versus pressure for each pixel and the array mean with error bars. Right: 3 by 3 map of capacitance change per pixel at 1000 kPa" width="1725" height="690" loading="lazy" decoding="async"></a><figcaption><span class="kind">Measured</span>(a) PCap04 ΔC versus applied pressure for each connected pixel (grey) and the array mean ± pixel s.d. during loading. (b) ΔC of each pixel at 1,000 kPa (100 N), the frame shown on the live map.</figcaption></figure>
+<h2>Results</h2>
+<table class="specs"><tbody><tr><th scope="row">Array</th><td>10 × 10 ion-gel capacitive sensors</td></tr><tr><th scope="row">Front end</th><td>2 × 16:1 analog MUX → PCap04</td></tr><tr><th scope="row">Control</th><td>Arduino Mega (I²C) + Python host</td></tr><tr><th scope="row">Pressure response</th><td>~5 pF → ~11 pF after the fix</td></tr><tr><th scope="row">ΔC at 1,000 kPa</th><td>21–37 pF across the 3 × 3 pixels</td></tr><tr><th scope="row">Line parasitics</th><td>~8 pF per row, calibrated out</td></tr><tr><th scope="row">Live map</th><td>7.7 frames/s</td></tr></tbody></table>
+<h2>What I learned</h2>
+<blockquote class="lesson"><p><strong>Design readout around sensor physics.</strong> The converter was fast enough; the gel was not. Its MΩ series resistance decided how slowly each pixel had to be measured, so the readout had to follow the material, not the converter’s datasheet.</p></blockquote>
+</article>
+<p class="tools"><b>Tools</b>PCap04 · Arduino · I²C · LCR meter · Python</p>
+
+<nav class="pager" aria-label="More projects"><a class="prev" href="tapeout.html"><span>Previous</span><b>LDO + RO sensor tape-out</b></a><a class="next" href="soc.html"><span>Next</span><b>AI SoC on FPGA</b></a></nav>
+<footer class="mfoot"><div class="social"><a href="mailto:davidjlee@kaist.ac.kr" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.linkedin.com/in/david-jeehwan-lee-3a7983382" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://github.com/davidjlee1214" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a></div><p class="copy">© <span data-year>2027</span> David Jeehwan Lee</p></footer>
+</main>
+</div>
+<script>document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});</script>
+</body>
+</html>
